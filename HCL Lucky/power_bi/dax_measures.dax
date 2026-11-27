@@ -1,0 +1,199 @@
+/* =========================================================================================
+   FanPulse: Production DAX Measures Library
+   Project Author: Lucky Sharma | Assignment: HCL Tech Data Analyst
+   Domain: Sports & Entertainment Social Media Engagement Analysis
+   Target Model: Star Schema (Fact_Posts, Dim_Platform, Dim_ContentType, Dim_Date, Dim_Time)
+   ========================================================================================= */
+
+// -----------------------------------------------------------------------------------------
+// 1. BASE VOLUME MEASURES
+// -----------------------------------------------------------------------------------------
+
+[Total Posts] = 
+COUNTROWS(Fact_Posts)
+
+[Active Posts with Views] = 
+CALCULATE(
+    COUNTROWS(Fact_Posts),
+    Fact_Posts[views] > 0
+)
+
+[Zero View Posts] = 
+CALCULATE(
+    COUNTROWS(Fact_Posts),
+    Fact_Posts[views] = 0
+)
+
+[Total Views] = 
+SUM(Fact_Posts[views])
+
+[Total Likes] = 
+SUM(Fact_Posts[likes])
+
+[Total Comments] = 
+SUM(Fact_Posts[comments])
+
+[Total Shares] = 
+SUM(Fact_Posts[shares])
+
+[Total Saves] = 
+SUM(Fact_Posts[saves])
+
+[Total Interactions] = 
+[Total Likes] + [Total Comments] + [Total Shares] + [Total Saves]
+
+[Average Views per Post] = 
+AVERAGEX(
+    FILTER(Fact_Posts, Fact_Posts[views] > 0),
+    Fact_Posts[views]
+)
+
+// -----------------------------------------------------------------------------------------
+// 2. ENGAGEMENT RATE MEASURES (Strict Rules: Views = 0 -> Blank/Null)
+// -----------------------------------------------------------------------------------------
+
+// Acceptance Criteria 1: Formula definition
+// Aggregate Engagement Rate (%) = (Total Interactions / Total Views) * 100
+[Aggregate Engagement Rate %] = 
+DIVIDE(
+    [Total Interactions] * 100,
+    [Total Views],
+    BLANK()
+)
+
+// Post-Level Arithmetic Mean Engagement Rate (automatically excludes NULLs)
+[Mean Engagement Rate %] = 
+AVERAGEX(
+    FILTER(Fact_Posts, Fact_Posts[views] > 0),
+    Fact_Posts[engagement_rate]
+)
+
+// Acceptance Criteria 3: Content ranking metric
+// Median Engagement Rate: Resistant to viral outlier distortion
+[Median Engagement Rate %] = 
+MEDIANX(
+    FILTER(Fact_Posts, Fact_Posts[views] > 0),
+    Fact_Posts[engagement_rate]
+)
+
+// -----------------------------------------------------------------------------------------
+// 3. VIRAL OUTLIER ANALYSIS (WITH vs WITHOUT VIRAL OUTLIERS)
+// -----------------------------------------------------------------------------------------
+
+[Viral Outliers Count] = 
+CALCULATE(
+    COUNTROWS(Fact_Posts),
+    Fact_Posts[is_viral_outlier] = 1,
+    Fact_Posts[views] > 0
+)
+
+[Viral Outlier Rate %] = 
+DIVIDE(
+    [Viral Outliers Count],
+    [Total Posts],
+    0
+) * 100
+
+[Views from Outliers] = 
+CALCULATE(
+    [Total Views],
+    Fact_Posts[is_viral_outlier] = 1
+)
+
+[Views Outlier Contribution %] = 
+DIVIDE(
+    [Views from Outliers],
+    [Total Views],
+    0
+) * 100
+
+// Baseline KPI: Metrics EXCLUDING Viral Outliers
+[Total Views (Excl Outliers)] = 
+CALCULATE(
+    [Total Views],
+    Fact_Posts[is_viral_outlier] = 0
+)
+
+[Total Interactions (Excl Outliers)] = 
+CALCULATE(
+    [Total Interactions],
+    Fact_Posts[is_viral_outlier] = 0
+)
+
+[Mean ER % (Excl Outliers)] = 
+CALCULATE(
+    [Mean Engagement Rate %],
+    Fact_Posts[is_viral_outlier] = 0
+)
+
+[Median ER % (Excl Outliers)] = 
+CALCULATE(
+    [Median Engagement Rate %],
+    Fact_Posts[is_viral_outlier] = 0
+)
+
+// -----------------------------------------------------------------------------------------
+// 4. INTERACTION MIX PERCENTAGES (Platform Decomposition)
+// -----------------------------------------------------------------------------------------
+
+[% Likes] = 
+DIVIDE([Total Likes], [Total Interactions], 0) * 100
+
+[% Comments] = 
+DIVIDE([Total Comments], [Total Interactions], 0) * 100
+
+[% Shares] = 
+DIVIDE([Total Shares], [Total Interactions], 0) * 100
+
+[% Saves] = 
+DIVIDE([Total Saves], [Total Interactions], 0) * 100
+
+// -----------------------------------------------------------------------------------------
+// 5. STRATEGIC ADVANCED KPIS (Follower-Adjusted & Slot Performance Index)
+// -----------------------------------------------------------------------------------------
+
+// Follower-Adjusted Engagement Rate: Interactions per 100 Followers
+[Follower-Adjusted ER %] = 
+DIVIDE(
+    [Total Interactions] * 100,
+    SUM(Fact_Posts[followers_at_post]),
+    0
+)
+
+// Overall Channel Benchmark Mean ER
+[Overall Channel Mean ER %] = 
+CALCULATE(
+    [Mean Engagement Rate %],
+    ALL(Fact_Posts)
+)
+
+// Posting Slot Performance Index: (Slot ER / Overall ER) * 100
+// 100 = Channel Average; > 100 = Outperforming Slot
+[Posting Slot Index] = 
+DIVIDE(
+    [Mean Engagement Rate %],
+    [Overall Channel Mean ER %],
+    0
+) * 100
+
+// -----------------------------------------------------------------------------------------
+// 6. CONTENT TYPE RANKING MEASURE
+// -----------------------------------------------------------------------------------------
+
+[Content Rank by Median ER] = 
+IF(
+    HASONEVALUE(Dim_ContentType[content_type_name]),
+    RANKX(
+        ALLSELECTED(Dim_ContentType[content_type_name]),
+        [Median Engagement Rate %],
+        ,
+        DESC,
+        Dense
+    )
+)
+
+// Dynamic Title for Executive Slicers
+[Dynamic Dashboard Title] = 
+"FanPulse Engagement Intelligence | " & 
+SELECTEDVALUE(Dim_Platform[platform_name], "All Platforms") & 
+" (" & FORMAT([Total Posts], "#,##0") & " Posts Analyzed)"
