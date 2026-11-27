@@ -1,0 +1,11 @@
+post_id,platform,content_type,views,likes,comments,shares,saves,total_interactions,is_deleted,is_viral_outlier,hand_calculated_engagement_rate,category,formula_expression
+FP_00722,YouTube,Meme,0,0,0,0,0,0,0,0,,Zero Views Post,0 views -> Engagement Rate evaluates to NULL
+FP_03089,Instagram,Match Highlights,40151,2715,447,546,352,4060,1,0,10.1118,Deleted Post,(2715 + 447 + 546 + 352) / 40151 * 100 = 10.1118%
+FP_02188,Instagram,Match Highlights,493607,37405,4348,10084,8904,60741,0,1,12.3055,Viral Outlier,(37405 + 4348 + 10084 + 8904) / 493607 * 100 = 12.3055%
+FP_04051,YouTube,Match Highlights,17151,727,116,286,141,1270,0,0,7.4048,Regular Active Post,(727 + 116 + 286 + 141) / 17151 * 100 = 7.4048%
+FP_04961,X,Match Highlights,14621,1155,143,219,165,1682,0,0,11.5040,Regular Active Post,(1155 + 143 + 219 + 165) / 14621 * 100 = 11.5040%
+FP_04352,Instagram,Reel/Short,31275,1804,256,462,266,2788,0,0,8.9145,Regular Active Post,(1804 + 256 + 462 + 266) / 31275 * 100 = 8.9145%
+FP_03474,Instagram,Reel/Short,59704,4556,481,1027,817,6881,0,0,11.5252,Regular Active Post,(4556 + 481 + 1027 + 817) / 59704 * 100 = 11.5252%
+FP_01361,X,Reel/Short,19397,1200,235,173,217,1825,0,0,9.4087,Regular Active Post,(1200 + 235 + 173 + 217) / 19397 * 100 = 9.4087%
+FP_01850,YouTube,Interview,21498,1565,110,173,380,2228,0,0,10.3638,Regular Active Post,(1565 + 110 + 173 + 380) / 21498 * 100 = 10.3638%
+FP_02298,X,Reel/Short,8644,380,153,90,88,711,0,0,8.2254,Regular Active Post,(380 + 153 + 90 + 88) / 8644 * 100 = 8.2254%
