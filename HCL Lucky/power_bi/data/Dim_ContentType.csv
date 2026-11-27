@@ -1,0 +1,9 @@
+content_type_id,content_type_name,format_type,production_tier
+1,Reel/Short,Short-Form Video,High Velocity
+2,Meme,Image/Meme,Low Overhead
+3,Behind the Scenes,Short-Form Video,Medium Tier
+4,Match Highlights,Long-Form Video,Premium Licensed
+5,Trailer,Short-Form Video,Studio Tier
+6,Live Stream,Long-Form Video,Live Broadcast
+7,Interview,Long-Form Video,Studio 1-on-1
+8,Poll,Text/Interactive,Community
