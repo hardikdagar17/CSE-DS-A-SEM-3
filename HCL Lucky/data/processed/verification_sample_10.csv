@@ -1,0 +1,11 @@
+sample_index,post_id,platform,content_type,views,likes,comments,shares,saves,total_interactions,pipeline_engagement_rate,manual_calculated_rate,formula_string,is_formula_verified
+1,FP_03657,X,Meme,0,0,0,0,0,0,,,0 views -> rate is NULL,True
+2,FP_01541,Instagram,Reel/Short,109721,7052,752,1353,1343,10500,9.5697,9.5697,(7052 + 752 + 1353 + 1343) / 109721 * 100 = 9.5697%,True
+3,FP_04102,Instagram,Reel/Short,65634,4679,572,1530,884,7665,11.6784,11.6784,(4679 + 572 + 1530 + 884) / 65634 * 100 = 11.6784%,True
+4,FP_02013,Instagram,Match Highlights,20536,1193,188,377,372,2130,10.372,10.372,(1193 + 188 + 377 + 372) / 20536 * 100 = 10.3720%,True
+5,FP_03250,X,Reel/Short,21004,1343,249,1126,72,2790,13.2832,13.2832,(1343 + 249 + 1126 + 72) / 21004 * 100 = 13.2832%,True
+6,FP_02306,YouTube,Live Stream,6378,391,133,28,26,578,9.0624,9.0624,(391 + 133 + 28 + 26) / 6378 * 100 = 9.0624%,True
+7,FP_04445,Instagram,Behind the Scenes,11260,504,103,64,332,1003,8.9076,8.9076,(504 + 103 + 64 + 332) / 11260 * 100 = 8.9076%,True
+8,FP_00703,YouTube,Poll,41958,986,1222,48,56,2312,5.5103,5.5103,(986 + 1222 + 48 + 56) / 41958 * 100 = 5.5103%,True
+9,FP_02655,Instagram,Behind the Scenes,23256,1401,214,374,577,2566,11.0337,11.0337,(1401 + 214 + 374 + 577) / 23256 * 100 = 11.0337%,True
+10,FP_02028,Instagram,Reel/Short,10622,843,92,212,233,1380,12.9919,12.9919,(843 + 92 + 212 + 233) / 10622 * 100 = 12.9919%,True

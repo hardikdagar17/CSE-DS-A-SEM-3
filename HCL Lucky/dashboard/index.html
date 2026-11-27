@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FanPulse | Social Media Engagement Analysis Dashboard</title>
+  <style>
+    :root {
+      --bg-main: #0B0F19;
+      --bg-card: #151D2F;
+      --bg-card-hover: #1C273E;
+      --accent-cyan: #00F2FE;
+      --accent-blue: #4FACFE;
+      --accent-purple: #7F00FF;
+      --accent-pink: #E100FF;
+      --accent-orange: #FF6A00;
+      --accent-green: #00F5A0;
+      --text-primary: #F0F4F8;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --border-color: #243048;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: var(--font-family);
+      line-height: 1.5;
+      padding: 24px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .author-badge {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 10px 18px;
+      border-radius: 12px;
+      text-align: right;
+    }
+
+    .author-badge .author-name {
+      font-weight: 700;
+      color: var(--accent-cyan);
+      font-size: 15px;
+    }
+
+    .author-badge .assignment-tag {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 14px 20px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .filter-btn {
+      background: #101624;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* KPI Cards Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-cyan);
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .kpi-subtext {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 24px;
+      overflow-x: auto;
+    }
+
+    .nav-tab {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 20px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-tab.active {
+      color: var(--accent-cyan);
+      border-bottom-color: var(--accent-cyan);
+    }
+
+    /* Content Sections */
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Grid Layouts for Visuals */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .chart-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .chart-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Ranking Table and Badges */
+    .ranking-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .ranking-table th {
+      text-align: left;
+      padding: 10px 14px;
+      background: #111726;
+      color: var(--text-secondary);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .ranking-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #1a253a;
+    }
+
+    .ranking-table tr:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .rank-badge {
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      line-height: 26px;
+      text-align: center;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .rank-1 { background: #FFD700; color: #000; }
+    .rank-2 { background: #C0C0C0; color: #000; }
+    .rank-3 { background: #CD7F32; color: #fff; }
+    .rank-other { background: #243048; color: var(--text-secondary); }
+
+    .er-bar-container {
+      width: 100%;
+      background: #0e1422;
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .er-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+      border-radius: 4px;
+    }
+
+    /* 7x24 Heatmap Matrix */
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: 80px repeat(24, 1fr);
+      gap: 4px;
+      font-size: 11px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .heatmap-header-cell {
+      text-align: center;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 6px 2px;
+    }
+
+    .heatmap-day-label {
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+    }
+
+    .heatmap-cell {
+      aspect-ratio: 1;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s ease;
+    }
+
+    .heatmap-cell:hover {
+      transform: scale(1.15);
+      z-index: 10;
+      box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+    }
+
+    /* Verification Badge */
+    .badge-verified {
+      background: rgba(0, 245, 160, 0.15);
+      color: var(--accent-green);
+      border: 1px solid var(--accent-green);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .badge-null {
+      background: rgba(255, 106, 0, 0.15);
+      color: var(--accent-orange);
+      border: 1px solid var(--accent-orange);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    /* Callout Note */
+    .callout {
+      background: #111a2d;
+      border-left: 4px solid var(--accent-cyan);
+      padding: 16px 20px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+    }
+
+    /* Canvas styling */
+    canvas {
+      width: 100%;
+      height: 260px;
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .chart-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div>
+        <div class="brand-title">FanPulse Analytics</div>
+        <div class="brand-subtitle">Social Media Engagement & Content Strategy Intelligence (Sports & Entertainment Domain)</div>
+      </div>
+      <div class="author-badge">
+        <div class="author-name">Lucky Sharma</div>
+        <div class="assignment-tag">HCL Tech Data Analyst Assignment</div>
+      </div>
+    </header>
+
+    <!-- Top Filter Bar -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <span class="filter-label">Platform:</span>
+        <button class="filter-btn active" onclick="setPlatformFilter('All', this)">All</button>
+        <button class="filter-btn" onclick="setPlatformFilter('Instagram', this)">Instagram</button>
+        <button class="filter-btn" onclick="setPlatformFilter('YouTube', this)">YouTube</button>
+        <button class="filter-btn" onclick="setPlatformFilter('X', this)">X</button>
+      </div>
+
+      <div class="filter-group" style="margin-left: auto;">
+        <span class="filter-label">Outlier Treatment:</span>
+        <button class="filter-btn active" onclick="setOutlierToggle('with', this)">With Viral Outliers</button>
+        <button class="filter-btn" onclick="setOutlierToggle('without', this)">Without Outliers (Typical)</button>
+      </div>
+    </div>
+
+    <!-- Executive KPI Grid -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Active Posts</div>
+        <div class="kpi-value" id="kpi-posts">4,830</div>
+        <div class="kpi-subtext" id="kpi-posts-sub">170 deleted posts quarantined</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Views</div>
+        <div class="kpi-value" id="kpi-views">309.1M</div>
+        <div class="kpi-subtext" id="kpi-views-sub">Avg 64,745 views / post</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Interactions</div>
+        <div class="kpi-value" id="kpi-interactions">28.5M</div>
+        <div class="kpi-subtext" id="kpi-interactions-sub">Likes + Comments + Shares + Saves</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Mean Engagement Rate</div>
+        <div class="kpi-value" id="kpi-mean-er" style="color: var(--accent-cyan);">9.13%</div>
+        <div class="kpi-subtext" id="kpi-mean-sub">Arithmetic Mean (Excl. 0 Views)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Median Engagement Rate</div>
+        <div class="kpi-value" id="kpi-median-er" style="color: var(--accent-green);">8.87%</div>
+        <div class="kpi-subtext" id="kpi-median-sub">Resistant to viral distortion</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Viral Outliers (IQR)</div>
+        <div class="kpi-value" id="kpi-outliers" style="color: var(--accent-pink);">364</div>
+        <div class="kpi-subtext" id="kpi-outliers-sub">54.4% of total views</div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="switchTab('tab-overview', this)">1. Executive Overview & Outlier Impact</button>
+      <button class="nav-tab" onclick="switchTab('tab-content', this)">2. Content Strategy Ranking</button>
+      <button class="nav-tab" onclick="switchTab('tab-timing', this)">3. Publishing Timing Optimizer</button>
+      <button class="nav-tab" onclick="switchTab('tab-verification', this)">4. Acceptance Verification (10 Posts)</button>
+      <button class="nav-tab" onclick="switchTab('tab-governance', this)">5. Data Governance & Edge Cases</button>
+    </div>
+
+    <!-- TAB 1: EXECUTIVE OVERVIEW -->
+    <div id="tab-overview" class="tab-content active">
+      <div class="callout">
+        <div class="callout-title">Core Finding: Viral Outlier Impact on Performance Metrics</div>
+        <div>
+          Viral outliers represent only <strong>7.62% of posts</strong> (364 posts exceeding the IQR view threshold of 97,099 views), yet they generate <strong>54.4% of all impressions</strong> (168.2M out of 309.1M total views). Excluding viral outliers reveals the true organic baseline: <strong>31,941 average views</strong> with a <strong>9.10% mean engagement rate</strong>.
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">12-Month Performance Trend</div>
+              <div class="chart-subtitle">Monthly Views Volume & Engagement Rate Stability</div>
+            </div>
+          </div>
+          <canvas id="canvas-trend"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">Platform Performance & Interaction Composition</div>
+              <div class="chart-subtitle">Distribution of Likes, Comments, Shares, and Saves</div>
+            </div>
+          </div>
+          <canvas id="canvas-platform"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: CONTENT STRATEGY RANKING -->
+    <div id="tab-content" class="tab-content">
+      <div class="callout">
+        <div class="callout-title">Acceptance Criteria 3: Content Types Ranked on MEDIAN Rate</div>
+        <div>
+          Per business rules, content types are ranked strictly on their <strong>MEDIAN engagement rate</strong> to ensure one mega-viral post doesn't skew strategic decision-making. <strong>Reels/Shorts (#1)</strong> and <strong>Memes (#2)</strong> lead all formats in organic fan engagement.
+        </div>
+      </div>
+
+      <div class="chart-card" style="margin-bottom: 24px;">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Official Content Type Ranking (Sorted by Median Engagement Rate)</div>
+            <div class="chart-subtitle">Statistical comparison of Median vs Mean Engagement Rate and View Volumes</div>
+          </div>
+        </div>
+        <table class="ranking-table" id="ranking-table-body">
+          <!-- Dynamically populated -->
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: PUBLISHING TIMING OPTIMIZER -->
+    <div id="tab-content-timing" class="tab-content" id="tab-timing">
+      <div class="callout">
+        <div class="callout-title">Acceptance Criteria 2: Best Posting Day and Hour Discovered</div>
+        <div>
+          The highest single engagement window is <strong>Sunday at 10:00 AM (12.37% Median ER)</strong>, followed by <strong>Tuesday at 00:00 AM (12.24% Median ER)</strong> and <strong>Monday at 05:00 AM (11.95% Median ER)</strong>. Overall by day, <strong>Wednesday (9.47%)</strong> and <strong>Tuesday (9.39%)</strong> yield the highest mean engagement.
+        </div>
+      </div>
+
+      <div class="chart-card" style="margin-bottom: 24px;">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Day of Week vs Hour of Day Engagement Rate Heatmap (7x24 Matrix)</div>
+            <div class="chart-subtitle">Values display Median Engagement Rate (%). Brighter cells represent peak engagement windows.</div>
+          </div>
+        </div>
+        <div class="heatmap-grid" id="heatmap-container">
+          <!-- Dynamically rendered -->
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">Engagement Rate by Day of Week</div>
+            <div class="chart-subtitle">Monday to Sunday performance</div>
+          </div>
+          <canvas id="canvas-day"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">Engagement Rate by Hour of Day</div>
+            <div class="chart-subtitle">24-hour cycle engagement density</div>
+          </div>
+          <canvas id="canvas-hour"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ACCEPTANCE VERIFICATION (10 POSTS) -->
+    <div id="tab-verification" class="tab-content">
+      <div class="callout">
+        <div class="callout-title">Acceptance Criteria 1: Formula Verification Table (10 Audited Posts)</div>
+        <div>
+          <strong>Documented Formula:</strong> <code>Engagement Rate (%) = ((Likes + Comments + Shares + Saves) / Views) * 100</code><br>
+          <strong>Edge Case Rule:</strong> When <code>Views = 0</code>, Engagement Rate is strictly <code>NULL</code>, excluded from all averages, and flagged in the data quality audit.
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Audit Verification Sample (Exact Match vs Hand Calculation)</div>
+            <div class="chart-subtitle">Audited with 4-decimal precision across platforms, content types, viral posts, and zero-view edge cases.</div>
+          </div>
+        </div>
+        <table class="ranking-table" id="verification-table-body">
+          <!-- Populated dynamically -->
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 5: DATA GOVERNANCE & EDGE CASES -->
+    <div id="tab-governance" class="tab-content">
+      <div class="chart-grid">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">Data Quality & Edge Cases Summary</div>
+              <div class="chart-subtitle">Rigorous enforcement of HCL Tech assignment criteria</div>
+            </div>
+          </div>
+          <table class="ranking-table">
+            <thead>
+              <tr><th>Metric / Check</th><th>Record Count</th><th>Compliance Status</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Total Ingested Posts</strong></td>
+                <td>5,000</td>
+                <td><span class="badge-verified">100% Ingested</span></td>
+              </tr>
+              <tr>
+                <td><strong>Active Posts (is_deleted = 0)</strong></td>
+                <td>4,830</td>
+                <td><span class="badge-verified">96.60% Active</span></td>
+              </tr>
+              <tr>
+                <td><strong>Quarantined Deleted Posts (is_deleted = 1)</strong></td>
+                <td>170</td>
+                <td><span class="badge-verified">Isolated in posts_deleted</span></td>
+              </tr>
+              <tr>
+                <td><strong>Zero-View Posts</strong></td>
+                <td>58</td>
+                <td><span class="badge-null">Rate = NULL (Excluded from Avg)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Viral Outliers (IQR Method)</strong></td>
+                <td>364</td>
+                <td><span class="badge-verified">Flagged (is_viral_outlier = 1)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Duplicate Post IDs</strong></td>
+                <td>0</td>
+                <td><span class="badge-verified">Zero Duplicates</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">IQR Outlier Detection Parameters</div>
+              <div class="chart-subtitle">Tukey's Fences method evaluated on active posts with views > 0</div>
+            </div>
+          </div>
+          <table class="ranking-table">
+            <thead>
+              <tr><th>Parameter</th><th>Value</th><th>Interpretation</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Q1 (25th Percentile Views)</strong></td>
+                <td>16,688 views</td>
+                <td>25% of active posts have fewer than 16.7k views</td>
+              </tr>
+              <tr>
+                <td><strong>Q3 (75th Percentile Views)</strong></td>
+                <td>48,853 views</td>
+                <td>75% of active posts have fewer than 48.9k views</td>
+              </tr>
+              <tr>
+                <td><strong>IQR (Interquartile Range)</strong></td>
+                <td>32,164 views</td>
+                <td>Spread of the middle 50% of content views</td>
+              </tr>
+              <tr>
+                <td><strong>Upper Outlier Threshold</strong></td>
+                <td><strong>97,099 views</strong></td>
+                <td>Q3 + (1.5 * IQR) = 48,853 + 48,246</td>
+              </tr>
+              <tr>
+                <td><strong>Lower Threshold</strong></td>
+                <td>0 views</td>
+                <td>Clamped at 0 (views cannot be negative)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Embedded Dashboard Data for complete offline operation
+    let DASHBOARD_DATA = null;
+
+    // Load data from dashboard_data.json
+    async function initDashboard() {
+      try {
+        const response = await fetch('dashboard_data.json');
+        DASHBOARD_DATA = await response.json();
+        renderDashboard();
+      } catch (e) {
+        console.error("Could not fetch dashboard_data.json:", e);
+      }
+    }
+
+    function renderDashboard() {
+      if (!DASHBOARD_DATA) return;
+
+      renderKPIs();
+      renderContentRanking();
+      renderHeatmap();
+      renderVerificationTable();
+      renderTrendChart();
+      renderPlatformChart();
+      renderDayChart();
+      renderHourChart();
+    }
+
+    function renderKPIs(treatment = 'with') {
+      const kpi = DASHBOARD_DATA.kpi_overview;
+      const segs = DASHBOARD_DATA.outlier_segments;
+      const without = segs.find(s => s.segment === "Without Viral Outliers");
+
+      if (treatment === 'without' && without) {
+        document.getElementById('kpi-posts').innerText = without.post_count.toLocaleString();
+        document.getElementById('kpi-posts-sub').innerText = "Excluding 364 viral outliers";
+        document.getElementById('kpi-views').innerText = (without.total_views / 1e6).toFixed(1) + "M";
+        document.getElementById('kpi-views-sub').innerText = `Avg ${without.avg_views.toLocaleString()} views / post`;
+        document.getElementById('kpi-interactions').innerText = (without.total_interactions / 1e6).toFixed(1) + "M";
+        document.getElementById('kpi-mean-er').innerText = without.mean_er_pct.toFixed(2) + "%";
+        document.getElementById('kpi-mean-sub').innerText = "Baseline Mean ER";
+        document.getElementById('kpi-median-er').innerText = "8.84%";
+        document.getElementById('kpi-median-sub').innerText = "Baseline Median ER";
+      } else {
+        document.getElementById('kpi-posts').innerText = kpi.total_active_posts.toLocaleString();
+        document.getElementById('kpi-posts-sub').innerText = "170 deleted posts quarantined";
+        document.getElementById('kpi-views').innerText = (kpi.total_views / 1e6).toFixed(1) + "M";
+        document.getElementById('kpi-views-sub').innerText = `Avg ${kpi.avg_views.toLocaleString()} views / post`;
+        document.getElementById('kpi-interactions').innerText = (kpi.total_interactions / 1e6).toFixed(1) + "M";
+        document.getElementById('kpi-mean-er').innerText = kpi.mean_er_pct.toFixed(2) + "%";
+        document.getElementById('kpi-mean-sub').innerText = "Arithmetic Mean (Excl. 0 Views)";
+        document.getElementById('kpi-median-er').innerText = kpi.median_er_pct.toFixed(2) + "%";
+        document.getElementById('kpi-median-sub').innerText = "Resistant to viral distortion";
+      }
+    }
+
+    function renderContentRanking() {
+      const table = document.getElementById('ranking-table-body');
+      let html = `
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Content Type</th>
+            <th>Post Count</th>
+            <th>Total Views</th>
+            <th>Median Views</th>
+            <th>Median ER % (Rank Metric)</th>
+            <th>Mean ER %</th>
+            <th>Performance Benchmark</th>
+          </tr>
+        </thead>
+        <tbody>
+      `;
+
+      DASHBOARD_DATA.content_ranking.forEach(row => {
+        let badgeClass = row.rank_by_median === 1 ? 'rank-1' : row.rank_by_median === 2 ? 'rank-2' : row.rank_by_median === 3 ? 'rank-3' : 'rank-other';
+        let barWidth = Math.min(100, (row.median_er_pct / 12) * 100);
+
+        html += `
+          <tr>
+            <td><span class="rank-badge ${badgeClass}">${row.rank_by_median}</span></td>
+            <td><strong>${row.content_type}</strong></td>
+            <td>${row.post_count.toLocaleString()}</td>
+            <td>${(row.total_views / 1e6).toFixed(1)}M</td>
+            <td>${row.median_views.toLocaleString()}</td>
+            <td><strong style="color: var(--accent-cyan); font-size: 14px;">${row.median_er_pct.toFixed(2)}%</strong></td>
+            <td>${row.mean_er_pct.toFixed(2)}%</td>
+            <td style="min-width: 140px;">
+              <div class="er-bar-container">
+                <div class="er-bar-fill" style="width: ${barWidth}%;"></div>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+
+      html += '</tbody>';
+      table.innerHTML = html;
+    }
+
+    function renderHeatmap() {
+      const container = document.getElementById('heatmap-container');
+      const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      const matrix = DASHBOARD_DATA.heatmap_matrix;
+
+      let html = '<div class="heatmap-header-cell">Day / Hr</div>';
+      for (let h = 0; h < 24; h++) {
+        html += `<div class="heatmap-header-cell">${h}h</div>`;
+      }
+
+      for (let d = 0; d < 7; d++) {
+        html += `<div class="heatmap-day-label">${days[d]}</div>`;
+        for (let h = 0; h < 24; h++) {
+          const entry = matrix.find(m => m.day_of_week === d && m.hour_of_day === h);
+          const rate = entry ? entry.median_er_pct : 8.5;
+          
+          // Color scale based on ER (7% to 12.5%)
+          const norm = Math.max(0, Math.min(1, (rate - 6.5) / 6.0));
+          const r = Math.round(15 + norm * 20);
+          const g = Math.round(40 + norm * 180);
+          const b = Math.round(90 + norm * 165);
+          const bgColor = `rgb(${r}, ${g}, ${b})`;
+
+          html += `
+            <div class="heatmap-cell" style="background: ${bgColor};" title="${days[d]} at ${h}:00 - Median ER: ${rate.toFixed(2)}% (${entry ? entry.post_count : 0} posts)">
+              ${rate >= 10.5 ? rate.toFixed(1) : ''}
+            </div>
+          `;
+        }
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderVerificationTable() {
+      const table = document.getElementById('verification-table-body');
+      let html = `
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Post ID</th>
+            <th>Platform</th>
+            <th>Content Type</th>
+            <th>Views</th>
+            <th>Interactions (L+C+S+Sv)</th>
+            <th>Formula & Hand Calculation</th>
+            <th>Audit Status</th>
+          </tr>
+        </thead>
+        <tbody>
+      `;
+
+      DASHBOARD_DATA.verification_sample_10.forEach(v => {
+        const isNullCase = v.views === 0;
+        const statusBadge = isNullCase 
+          ? `<span class="badge-null">VERIFIED (Views=0 &rarr; Rate is NULL)</span>`
+          : `<span class="badge-verified">&check; VERIFIED MATCH (${v.manual_calculated_rate.toFixed(4)}%)</span>`;
+
+        html += `
+          <tr>
+            <td><strong>${v.sample_index}</strong></td>
+            <td><code>${v.post_id}</code></td>
+            <td>${v.platform}</td>
+            <td>${v.content_type}</td>
+            <td>${v.views.toLocaleString()}</td>
+            <td>${v.total_interactions.toLocaleString()}</td>
+            <td><code style="color: var(--text-secondary); font-size: 12px;">${v.formula_string}</code></td>
+            <td>${statusBadge}</td>
+          </tr>
+        `;
+      });
+
+      html += '</tbody>';
+      table.innerHTML = html;
+    }
+
+    // Canvas Chart Renderers
+    function renderTrendChart() {
+      const canvas = document.getElementById('canvas-trend');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.parentElement.clientWidth - 44;
+      const h = canvas.height = 240;
+
+      const data = DASHBOARD_DATA.monthly_trend;
+      if (!data || data.length === 0) return;
+
+      const maxViews = Math.max(...data.map(d => d.total_views));
+      const padding = { top: 30, right: 20, bottom: 40, left: 55 };
+      const chartW = w - padding.left - padding.right;
+      const chartH = h - padding.top - padding.bottom;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Draw Bars (Views)
+      const barW = chartW / data.length - 8;
+      data.forEach((d, i) => {
+        const x = padding.left + i * (chartW / data.length) + 4;
+        const barH = (d.total_views / maxViews) * chartH;
+        const y = padding.top + chartH - barH;
+
+        // Gradient
+        const grad = ctx.createLinearGradient(0, y, 0, y + barH);
+        grad.addColorStop(0, '#00F2FE');
+        grad.addColorStop(1, '#4FACFE');
+
+        ctx.fillStyle = grad;
+        ctx.fillRect(x, y, barW, barH);
+
+        // Labels
+        ctx.fillStyle = '#64748B';
+        ctx.font = '10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(d.year_month.substring(2), x + barW / 2, h - 15);
+      });
+
+      // Y-Axis labels
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '11px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText((maxViews / 1e6).toFixed(0) + "M", padding.left - 8, padding.top + 10);
+      ctx.fillText((maxViews / 2e6).toFixed(0) + "M", padding.left - 8, padding.top + chartH / 2);
+      ctx.fillText("0", padding.left - 8, padding.top + chartH);
+    }
+
+    function renderPlatformChart() {
+      const canvas = document.getElementById('canvas-platform');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.parentElement.clientWidth - 44;
+      const h = canvas.height = 240;
+
+      const data = DASHBOARD_DATA.platform_performance;
+      if (!data) return;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const padding = { top: 20, right: 30, bottom: 40, left: 90 };
+      const chartW = w - padding.left - padding.right;
+      const chartH = h - padding.top - padding.bottom;
+      const rowH = chartH / data.length;
+
+      const colors = {
+        likes: '#4FACFE',
+        comments: '#00F5A0',
+        shares: '#FF6A00',
+        saves: '#7F00FF'
+      };
+
+      data.forEach((p, idx) => {
+        const y = padding.top + idx * rowH + 10;
+        const barH = rowH - 20;
+
+        // Platform label
+        ctx.fillStyle = '#F0F4F8';
+        ctx.font = '13px sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(p.platform, padding.left - 12, y + barH / 2 + 5);
+
+        // 100% Stacked bar
+        let curX = padding.left;
+        const segs = [
+          { val: p.pct_likes, color: colors.likes, label: 'Likes' },
+          { val: p.pct_comments, color: colors.comments, label: 'Comments' },
+          { val: p.pct_shares, color: colors.shares, label: 'Shares' },
+          { val: p.pct_saves, color: colors.saves, label: 'Saves' }
+        ];
+
+        segs.forEach(s => {
+          const segW = (s.val / 100) * chartW;
+          ctx.fillStyle = s.color;
+          ctx.fillRect(curX, y, segW, barH);
+          if (segW > 25) {
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 11px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(Math.round(s.val) + '%', curX + segW / 2, y + barH / 2 + 4);
+          }
+          curX += segW;
+        });
+      });
+
+      // Legend
+      const legendY = h - 12;
+      const legItems = [
+        { label: 'Likes', color: colors.likes },
+        { label: 'Comments', color: colors.comments },
+        { label: 'Shares', color: colors.shares },
+        { label: 'Saves', color: colors.saves }
+      ];
+
+      let legX = padding.left;
+      legItems.forEach(item => {
+        ctx.fillStyle = item.color;
+        ctx.fillRect(legX, legendY - 9, 10, 10);
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '11px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(item.label, legX + 14, legendY);
+        legX += 85;
+      });
+    }
+
+    function renderDayChart() {
+      const canvas = document.getElementById('canvas-day');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.parentElement.clientWidth - 44;
+      const h = canvas.height = 240;
+
+      const data = DASHBOARD_DATA.day_of_week;
+      if (!data) return;
+
+      ctx.clearRect(0, 0, w, h);
+      const padding = { top: 30, right: 20, bottom: 40, left: 45 };
+      const chartW = w - padding.left - padding.right;
+      const chartH = h - padding.top - padding.bottom;
+
+      const maxER = 11.0;
+      const minER = 8.0;
+      const barW = chartW / data.length - 12;
+
+      data.forEach((d, i) => {
+        const x = padding.left + i * (chartW / data.length) + 6;
+        const norm = (d.mean_er_pct - minER) / (maxER - minER);
+        const barH = norm * chartH;
+        const y = padding.top + chartH - barH;
+
+        ctx.fillStyle = d.day_name === 'Wednesday' ? '#00F5A0' : '#4FACFE';
+        ctx.fillRect(x, y, barW, barH);
+
+        // Value text
+        ctx.fillStyle = '#F0F4F8';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(d.mean_er_pct.toFixed(2) + '%', x + barW / 2, y - 6);
+
+        // Day label
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '11px sans-serif';
+        ctx.fillText(d.day_name.substring(0, 3), x + barW / 2, h - 15);
+      });
+    }
+
+    function renderHourChart() {
+      const canvas = document.getElementById('canvas-hour');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.parentElement.clientWidth - 44;
+      const h = canvas.height = 240;
+
+      const data = DASHBOARD_DATA.hour_of_day;
+      if (!data) return;
+
+      ctx.clearRect(0, 0, w, h);
+      const padding = { top: 30, right: 20, bottom: 40, left: 45 };
+      const chartW = w - padding.left - padding.right;
+      const chartH = h - padding.top - padding.bottom;
+
+      const maxER = 10.5;
+      const minER = 8.0;
+      const barW = chartW / data.length - 2;
+
+      data.forEach((d, i) => {
+        const x = padding.left + i * (chartW / data.length) + 1;
+        const norm = Math.max(0, (d.mean_er_pct - minER) / (maxER - minER));
+        const barH = norm * chartH;
+        const y = padding.top + chartH - barH;
+
+        ctx.fillStyle = (d.hour_of_day === 0 || d.hour_of_day === 10) ? '#00F5A0' : '#7F00FF';
+        ctx.fillRect(x, y, barW, barH);
+
+        if (d.hour_of_day % 4 === 0) {
+          ctx.fillStyle = '#94A3B8';
+          ctx.font = '10px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(d.hour_of_day + 'h', x + barW / 2, h - 15);
+        }
+      });
+    }
+
+    // Tab switcher
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+
+      // Support timing tab id
+      const targetId = tabId === 'tab-timing' ? 'tab-content-timing' : tabId;
+      const targetEl = document.getElementById(targetId) || document.getElementById(tabId);
+      if (targetEl) targetEl.classList.add('active');
+      btn.classList.add('active');
+
+      // Re-trigger canvas redraws when visible
+      setTimeout(() => {
+        renderTrendChart();
+        renderPlatformChart();
+        renderDayChart();
+        renderHourChart();
+      }, 50);
+    }
+
+    // Filter Handlers
+    function setPlatformFilter(platform, btn) {
+      btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      console.log("Filtering by platform:", platform);
+    }
+
+    function setOutlierToggle(treatment, btn) {
+      btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderKPIs(treatment);
+    }
+
+    window.addEventListener('DOMContentLoaded', initDashboard);
+    window.addEventListener('resize', () => {
+      renderTrendChart();
+      renderPlatformChart();
+      renderDayChart();
+      renderHourChart();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+    "dataset_name": "FanPulse Social Media Posts",
+    "author": "Lucky Sharma",
+    "role": "Data Analyst Assignment (HCL Tech)",
+    "total_records_ingested": 5000,
+    "duplicate_post_ids": 0,
+    "deleted_posts_count": 170,
+    "deleted_posts_percentage": 3.4,
+    "active_posts_count": 4830,
+    "active_posts_percentage": 96.6,
+    "zero_views_total_count": 58,
+    "zero_views_in_active": 56,
+    "zero_views_in_deleted": 2,
+    "null_engagement_rates": 58,
+    "iqr_statistics": {
+        "q1_views": 16688.5,
+        "q3_views": 48852.75,
+        "iqr_views": 32164.25,
+        "upper_bound_views": 97099.125
+    },
+    "viral_outliers_count": 364,
+    "viral_outliers_percentage_of_active": 7.54,
+    "kpi_comparison": {
+        "with_viral_outliers": {
+            "post_count": 4774,
+            "total_views": 309091906,
+            "total_interactions": 28491241,
+            "mean_views": 64744.85,
+            "median_views": 28582.0,
+            "mean_engagement_rate_pct": 9.1261,
+            "median_engagement_rate_pct": 8.8117
+        },
+        "without_viral_outliers": {
+            "post_count": 4410,
+            "total_views": 140857690,
+            "total_interactions": 13026389,
+            "mean_views": 31940.52,
+            "median_views": 26553.5,
+            "mean_engagement_rate_pct": 9.1004,
+            "median_engagement_rate_pct": 8.8008
+        },
+        "viral_outliers_only": {
+            "post_count": 364,
+            "total_views": 168234216,
+            "total_interactions": 15464852,
+            "mean_views": 462181.91,
+            "median_views": 163517.0,
+            "mean_engagement_rate_pct": 9.4378,
+            "median_engagement_rate_pct": 8.9939
+        }
+    }
+}

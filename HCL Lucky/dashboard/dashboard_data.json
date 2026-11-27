@@ -1,0 +1,2768 @@
+{
+  "metadata": {
+    "project_name": "FanPulse - Social Media Engagement Analysis",
+    "author": "Lucky Sharma",
+    "assignment": "HCL Tech Data Analyst Assignment",
+    "domain": "Sports & Entertainment",
+    "generated_at": "2026-11-27"
+  },
+  "kpi_overview": {
+    "total_active_posts": 4774.0,
+    "total_views": 309091906.0,
+    "total_interactions": 28491241.0,
+    "total_likes": 16561262.0,
+    "total_comments": 3353809.0,
+    "total_shares": 5310574.0,
+    "total_saves": 3265596.0,
+    "avg_views": 64745.0,
+    "mean_er_pct": 9.1261,
+    "median_er_pct": 8.8117
+  },
+  "data_quality": {
+    "total_ingested": 5000,
+    "active_posts": 4830,
+    "deleted_posts": 170,
+    "zero_views_posts": 58,
+    "viral_outliers": 364,
+    "iqr_upper_bound_views": 97099
+  },
+  "outlier_segments": [
+    {
+      "segment": "Without Viral Outliers",
+      "post_count": 4410,
+      "total_views": 140857690,
+      "total_interactions": 13026389,
+      "avg_views": 31941.0,
+      "mean_er_pct": 9.1004
+    },
+    {
+      "segment": "Viral Outliers Only",
+      "post_count": 364,
+      "total_views": 168234216,
+      "total_interactions": 15464852,
+      "avg_views": 462182.0,
+      "mean_er_pct": 9.4378
+    }
+  ],
+  "content_ranking": [
+    {
+      "rank_by_median": 1,
+      "content_type": "Reel/Short",
+      "post_count": 1143,
+      "total_views": 75658898,
+      "total_interactions": 8064759,
+      "avg_views": 66193.0,
+      "median_views": 29811.0,
+      "median_er_pct": 10.4637,
+      "mean_er_pct": 10.7692
+    },
+    {
+      "rank_by_median": 2,
+      "content_type": "Meme",
+      "post_count": 584,
+      "total_views": 38520906,
+      "total_interactions": 4165047,
+      "avg_views": 65960.0,
+      "median_views": 29225.0,
+      "median_er_pct": 10.1855,
+      "mean_er_pct": 10.4879
+    },
+    {
+      "rank_by_median": 3,
+      "content_type": "Behind the Scenes",
+      "post_count": 539,
+      "total_views": 28779369,
+      "total_interactions": 2973526,
+      "avg_views": 53394.0,
+      "median_views": 26217.0,
+      "median_er_pct": 9.6689,
+      "mean_er_pct": 10.1071
+    },
+    {
+      "rank_by_median": 4,
+      "content_type": "Match Highlights",
+      "post_count": 894,
+      "total_views": 69106820,
+      "total_interactions": 5874867,
+      "avg_views": 77301.0,
+      "median_views": 35969.0,
+      "median_er_pct": 8.7158,
+      "mean_er_pct": 8.8319
+    },
+    {
+      "rank_by_median": 5,
+      "content_type": "Trailer",
+      "post_count": 385,
+      "total_views": 33463718,
+      "total_interactions": 2938640,
+      "avg_views": 86919.0,
+      "median_views": 35842.0,
+      "median_er_pct": 8.578,
+      "mean_er_pct": 8.8651
+    },
+    {
+      "rank_by_median": 6,
+      "content_type": "Live Stream",
+      "post_count": 383,
+      "total_views": 19830837,
+      "total_interactions": 1506206,
+      "avg_views": 51778.0,
+      "median_views": 25779.0,
+      "median_er_pct": 7.0751,
+      "mean_er_pct": 7.238
+    },
+    {
+      "rank_by_median": 7,
+      "content_type": "Interview",
+      "post_count": 570,
+      "total_views": 26791381,
+      "total_interactions": 1844126,
+      "avg_views": 47002.0,
+      "median_views": 19496.0,
+      "median_er_pct": 6.6564,
+      "mean_er_pct": 6.7277
+    },
+    {
+      "rank_by_median": 8,
+      "content_type": "Poll",
+      "post_count": 276,
+      "total_views": 16939977,
+      "total_interactions": 1124070,
+      "avg_views": 61377.0,
+      "median_views": 19368.0,
+      "median_er_pct": 6.2283,
+      "mean_er_pct": 6.4148
+    }
+  ],
+  "platform_performance": [
+    {
+      "platform": "Instagram",
+      "active_posts": 1964,
+      "total_views": 120040947,
+      "total_likes": 7565546,
+      "total_comments": 1189483,
+      "total_shares": 1525011,
+      "total_saves": 2113645,
+      "total_interactions": 12393685,
+      "mean_er_pct": 10.1396,
+      "pct_likes": 61.04,
+      "pct_comments": 9.6,
+      "pct_shares": 12.3,
+      "pct_saves": 17.05,
+      "viral_outlier_count": 156
+    },
+    {
+      "platform": "YouTube",
+      "active_posts": 1463,
+      "total_views": 101161065,
+      "total_likes": 5293750,
+      "total_comments": 1175884,
+      "total_shares": 1492042,
+      "total_saves": 952699,
+      "total_interactions": 8914375,
+      "mean_er_pct": 8.7324,
+      "pct_likes": 59.38,
+      "pct_comments": 13.19,
+      "pct_shares": 16.74,
+      "pct_saves": 10.69,
+      "viral_outlier_count": 135
+    },
+    {
+      "platform": "X",
+      "active_posts": 1347,
+      "total_views": 87889894,
+      "total_likes": 3701966,
+      "total_comments": 988442,
+      "total_shares": 2293521,
+      "total_saves": 199252,
+      "total_interactions": 7183181,
+      "mean_er_pct": 8.0761,
+      "pct_likes": 51.54,
+      "pct_comments": 13.76,
+      "pct_shares": 31.93,
+      "pct_saves": 2.77,
+      "viral_outlier_count": 73
+    }
+  ],
+  "day_of_week": [
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "post_count": 236,
+      "total_views": 20020952,
+      "avg_views": 84835.0,
+      "mean_er_pct": 9.3418
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "post_count": 230,
+      "total_views": 9804129,
+      "avg_views": 42627.0,
+      "mean_er_pct": 9.3895
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "post_count": 224,
+      "total_views": 19294943,
+      "avg_views": 86138.0,
+      "mean_er_pct": 9.4691
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "post_count": 1039,
+      "total_views": 72293932,
+      "avg_views": 69580.0,
+      "mean_er_pct": 9.1237
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "post_count": 1004,
+      "total_views": 50389533,
+      "avg_views": 50189.0,
+      "mean_er_pct": 9.0018
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "post_count": 998,
+      "total_views": 68820195,
+      "avg_views": 68958.0,
+      "mean_er_pct": 8.9683
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "post_count": 1043,
+      "total_views": 68468222,
+      "avg_views": 65645.0,
+      "mean_er_pct": 9.2188
+    }
+  ],
+  "hour_of_day": [
+    {
+      "hour_of_day": 0,
+      "post_count": 55,
+      "total_views": 1778235,
+      "avg_views": 32332.0,
+      "mean_er_pct": 9.8957
+    },
+    {
+      "hour_of_day": 1,
+      "post_count": 83,
+      "total_views": 4224672,
+      "avg_views": 50900.0,
+      "mean_er_pct": 8.9525
+    },
+    {
+      "hour_of_day": 2,
+      "post_count": 61,
+      "total_views": 3823808,
+      "avg_views": 62685.0,
+      "mean_er_pct": 9.4975
+    },
+    {
+      "hour_of_day": 3,
+      "post_count": 66,
+      "total_views": 6836113,
+      "avg_views": 103577.0,
+      "mean_er_pct": 9.7334
+    },
+    {
+      "hour_of_day": 4,
+      "post_count": 77,
+      "total_views": 5300008,
+      "avg_views": 68831.0,
+      "mean_er_pct": 9.3494
+    },
+    {
+      "hour_of_day": 5,
+      "post_count": 72,
+      "total_views": 5058962,
+      "avg_views": 70263.0,
+      "mean_er_pct": 9.5731
+    },
+    {
+      "hour_of_day": 6,
+      "post_count": 69,
+      "total_views": 5053517,
+      "avg_views": 73239.0,
+      "mean_er_pct": 9.0706
+    },
+    {
+      "hour_of_day": 7,
+      "post_count": 72,
+      "total_views": 2816723,
+      "avg_views": 39121.0,
+      "mean_er_pct": 9.5231
+    },
+    {
+      "hour_of_day": 8,
+      "post_count": 66,
+      "total_views": 6560796,
+      "avg_views": 99406.0,
+      "mean_er_pct": 8.6527
+    },
+    {
+      "hour_of_day": 9,
+      "post_count": 75,
+      "total_views": 3258713,
+      "avg_views": 43450.0,
+      "mean_er_pct": 9.1901
+    },
+    {
+      "hour_of_day": 10,
+      "post_count": 62,
+      "total_views": 2303569,
+      "avg_views": 37154.0,
+      "mean_er_pct": 9.803
+    },
+    {
+      "hour_of_day": 11,
+      "post_count": 61,
+      "total_views": 3897164,
+      "avg_views": 63888.0,
+      "mean_er_pct": 8.9246
+    },
+    {
+      "hour_of_day": 12,
+      "post_count": 519,
+      "total_views": 34021179,
+      "avg_views": 65551.0,
+      "mean_er_pct": 9.1001
+    },
+    {
+      "hour_of_day": 13,
+      "post_count": 487,
+      "total_views": 31157179,
+      "avg_views": 63978.0,
+      "mean_er_pct": 9.1322
+    },
+    {
+      "hour_of_day": 14,
+      "post_count": 66,
+      "total_views": 5626112,
+      "avg_views": 85244.0,
+      "mean_er_pct": 8.8918
+    },
+    {
+      "hour_of_day": 15,
+      "post_count": 55,
+      "total_views": 1753333,
+      "avg_views": 31879.0,
+      "mean_er_pct": 8.5821
+    },
+    {
+      "hour_of_day": 16,
+      "post_count": 74,
+      "total_views": 7425988,
+      "avg_views": 100351.0,
+      "mean_er_pct": 9.537
+    },
+    {
+      "hour_of_day": 17,
+      "post_count": 512,
+      "total_views": 36950125,
+      "avg_views": 72168.0,
+      "mean_er_pct": 9.2123
+    },
+    {
+      "hour_of_day": 18,
+      "post_count": 545,
+      "total_views": 33946185,
+      "avg_views": 62287.0,
+      "mean_er_pct": 8.9274
+    },
+    {
+      "hour_of_day": 19,
+      "post_count": 499,
+      "total_views": 30182288,
+      "avg_views": 60486.0,
+      "mean_er_pct": 9.1319
+    },
+    {
+      "hour_of_day": 20,
+      "post_count": 539,
+      "total_views": 32437517,
+      "avg_views": 60181.0,
+      "mean_er_pct": 9.2076
+    },
+    {
+      "hour_of_day": 21,
+      "post_count": 508,
+      "total_views": 37102798,
+      "avg_views": 73037.0,
+      "mean_er_pct": 8.813
+    },
+    {
+      "hour_of_day": 22,
+      "post_count": 76,
+      "total_views": 4548111,
+      "avg_views": 59844.0,
+      "mean_er_pct": 9.2289
+    },
+    {
+      "hour_of_day": 23,
+      "post_count": 75,
+      "total_views": 3028811,
+      "avg_views": 40384.0,
+      "mean_er_pct": 9.4753
+    }
+  ],
+  "heatmap_matrix": [
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 0,
+      "post_count": 9,
+      "median_er_pct": 10.5291,
+      "mean_er_pct": 11.2009
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 1,
+      "post_count": 11,
+      "median_er_pct": 9.9077,
+      "mean_er_pct": 9.1052
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 2,
+      "post_count": 8,
+      "median_er_pct": 9.0153,
+      "mean_er_pct": 7.9287
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 3,
+      "post_count": 8,
+      "median_er_pct": 10.4698,
+      "mean_er_pct": 10.0693
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 4,
+      "post_count": 16,
+      "median_er_pct": 10.9546,
+      "mean_er_pct": 9.7565
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 5,
+      "post_count": 7,
+      "median_er_pct": 11.9533,
+      "mean_er_pct": 11.1666
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 6,
+      "post_count": 12,
+      "median_er_pct": 8.4903,
+      "mean_er_pct": 9.2126
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 7,
+      "post_count": 11,
+      "median_er_pct": 10.5651,
+      "mean_er_pct": 10.9943
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 8,
+      "post_count": 11,
+      "median_er_pct": 8.8214,
+      "mean_er_pct": 9.0091
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 9,
+      "post_count": 9,
+      "median_er_pct": 7.942,
+      "mean_er_pct": 8.5019
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 10,
+      "post_count": 7,
+      "median_er_pct": 10.3868,
+      "mean_er_pct": 10.2143
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 11,
+      "post_count": 7,
+      "median_er_pct": 8.3257,
+      "mean_er_pct": 8.8687
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 12,
+      "post_count": 13,
+      "median_er_pct": 8.5474,
+      "mean_er_pct": 8.9082
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 13,
+      "post_count": 13,
+      "median_er_pct": 9.5386,
+      "mean_er_pct": 9.6065
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 14,
+      "post_count": 12,
+      "median_er_pct": 8.3789,
+      "mean_er_pct": 8.6669
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 15,
+      "post_count": 10,
+      "median_er_pct": 7.8381,
+      "mean_er_pct": 7.9637
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 16,
+      "post_count": 9,
+      "median_er_pct": 10.4041,
+      "mean_er_pct": 10.4979
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 17,
+      "post_count": 8,
+      "median_er_pct": 9.9037,
+      "mean_er_pct": 10.0846
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 18,
+      "post_count": 9,
+      "median_er_pct": 9.034,
+      "mean_er_pct": 8.8247
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 19,
+      "post_count": 12,
+      "median_er_pct": 7.9461,
+      "mean_er_pct": 7.9879
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 20,
+      "post_count": 9,
+      "median_er_pct": 8.9549,
+      "mean_er_pct": 9.9233
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 21,
+      "post_count": 8,
+      "median_er_pct": 7.0923,
+      "mean_er_pct": 7.4571
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 22,
+      "post_count": 10,
+      "median_er_pct": 8.9657,
+      "mean_er_pct": 9.0195
+    },
+    {
+      "day_of_week": 0,
+      "day_name": "Monday",
+      "hour_of_day": 23,
+      "post_count": 7,
+      "median_er_pct": 11.0051,
+      "mean_er_pct": 10.1176
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 0,
+      "post_count": 7,
+      "median_er_pct": 12.2445,
+      "mean_er_pct": 10.6586
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 1,
+      "post_count": 11,
+      "median_er_pct": 9.8455,
+      "mean_er_pct": 9.652
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 2,
+      "post_count": 12,
+      "median_er_pct": 9.7153,
+      "mean_er_pct": 9.8168
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 3,
+      "post_count": 11,
+      "median_er_pct": 8.9069,
+      "mean_er_pct": 9.5882
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 4,
+      "post_count": 8,
+      "median_er_pct": 8.3656,
+      "mean_er_pct": 8.7405
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 5,
+      "post_count": 11,
+      "median_er_pct": 10.7092,
+      "mean_er_pct": 10.1493
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 6,
+      "post_count": 14,
+      "median_er_pct": 7.9928,
+      "mean_er_pct": 8.4464
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 7,
+      "post_count": 6,
+      "median_er_pct": 8.6613,
+      "mean_er_pct": 9.3792
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 8,
+      "post_count": 12,
+      "median_er_pct": 8.0636,
+      "mean_er_pct": 9.0752
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 9,
+      "post_count": 14,
+      "median_er_pct": 9.0573,
+      "mean_er_pct": 8.9221
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 10,
+      "post_count": 13,
+      "median_er_pct": 8.7566,
+      "mean_er_pct": 9.0927
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 11,
+      "post_count": 4,
+      "median_er_pct": 6.4147,
+      "mean_er_pct": 7.7589
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 12,
+      "post_count": 15,
+      "median_er_pct": 9.3395,
+      "mean_er_pct": 9.464
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 13,
+      "post_count": 9,
+      "median_er_pct": 10.2584,
+      "mean_er_pct": 9.9453
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 14,
+      "post_count": 4,
+      "median_er_pct": 8.8292,
+      "mean_er_pct": 8.8681
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 15,
+      "post_count": 10,
+      "median_er_pct": 8.502,
+      "mean_er_pct": 8.3897
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 16,
+      "post_count": 7,
+      "median_er_pct": 8.7615,
+      "mean_er_pct": 9.3569
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 17,
+      "post_count": 5,
+      "median_er_pct": 9.1616,
+      "mean_er_pct": 10.845
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 18,
+      "post_count": 12,
+      "median_er_pct": 9.0403,
+      "mean_er_pct": 10.1667
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 19,
+      "post_count": 11,
+      "median_er_pct": 8.8779,
+      "mean_er_pct": 9.5873
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 20,
+      "post_count": 9,
+      "median_er_pct": 7.3988,
+      "mean_er_pct": 8.2122
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 21,
+      "post_count": 6,
+      "median_er_pct": 8.4767,
+      "mean_er_pct": 8.9722
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 22,
+      "post_count": 9,
+      "median_er_pct": 9.4793,
+      "mean_er_pct": 10.4406
+    },
+    {
+      "day_of_week": 1,
+      "day_name": "Tuesday",
+      "hour_of_day": 23,
+      "post_count": 10,
+      "median_er_pct": 9.6833,
+      "mean_er_pct": 9.6667
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 0,
+      "post_count": 13,
+      "median_er_pct": 8.803,
+      "mean_er_pct": 9.4215
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 1,
+      "post_count": 9,
+      "median_er_pct": 7.5139,
+      "mean_er_pct": 8.7978
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 2,
+      "post_count": 8,
+      "median_er_pct": 8.2338,
+      "mean_er_pct": 8.9193
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 3,
+      "post_count": 8,
+      "median_er_pct": 9.343,
+      "mean_er_pct": 11.2434
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 4,
+      "post_count": 15,
+      "median_er_pct": 10.1921,
+      "mean_er_pct": 10.2949
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 5,
+      "post_count": 10,
+      "median_er_pct": 8.5782,
+      "mean_er_pct": 8.8892
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 6,
+      "post_count": 6,
+      "median_er_pct": 6.9269,
+      "mean_er_pct": 7.7283
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 7,
+      "post_count": 12,
+      "median_er_pct": 8.8813,
+      "mean_er_pct": 9.3841
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 8,
+      "post_count": 8,
+      "median_er_pct": 7.7459,
+      "mean_er_pct": 7.7789
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 9,
+      "post_count": 13,
+      "median_er_pct": 9.883,
+      "mean_er_pct": 10.4463
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 10,
+      "post_count": 10,
+      "median_er_pct": 10.691,
+      "mean_er_pct": 11.6809
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 11,
+      "post_count": 9,
+      "median_er_pct": 9.1464,
+      "mean_er_pct": 9.3148
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 12,
+      "post_count": 11,
+      "median_er_pct": 10.6184,
+      "mean_er_pct": 10.1321
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 13,
+      "post_count": 8,
+      "median_er_pct": 10.2983,
+      "mean_er_pct": 10.8092
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 14,
+      "post_count": 9,
+      "median_er_pct": 8.9243,
+      "mean_er_pct": 8.7515
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 15,
+      "post_count": 6,
+      "median_er_pct": 7.5131,
+      "mean_er_pct": 7.7189
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 16,
+      "post_count": 10,
+      "median_er_pct": 7.856,
+      "mean_er_pct": 9.2929
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 17,
+      "post_count": 9,
+      "median_er_pct": 7.3884,
+      "mean_er_pct": 7.8206
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 18,
+      "post_count": 6,
+      "median_er_pct": 7.9326,
+      "mean_er_pct": 8.4268
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 19,
+      "post_count": 8,
+      "median_er_pct": 9.8659,
+      "mean_er_pct": 10.3692
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 20,
+      "post_count": 5,
+      "median_er_pct": 8.0741,
+      "mean_er_pct": 8.1275
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 21,
+      "post_count": 15,
+      "median_er_pct": 9.7876,
+      "mean_er_pct": 9.6893
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 22,
+      "post_count": 11,
+      "median_er_pct": 8.9904,
+      "mean_er_pct": 9.6887
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Wednesday",
+      "hour_of_day": 23,
+      "post_count": 5,
+      "median_er_pct": 10.559,
+      "mean_er_pct": 8.9539
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 0,
+      "post_count": 7,
+      "median_er_pct": 8.4984,
+      "mean_er_pct": 8.5064
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 1,
+      "post_count": 13,
+      "median_er_pct": 8.1281,
+      "mean_er_pct": 8.6542
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 2,
+      "post_count": 11,
+      "median_er_pct": 7.9516,
+      "mean_er_pct": 9.6497
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 3,
+      "post_count": 9,
+      "median_er_pct": 8.934,
+      "mean_er_pct": 8.7999
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 4,
+      "post_count": 8,
+      "median_er_pct": 8.9365,
+      "mean_er_pct": 9.5805
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 5,
+      "post_count": 8,
+      "median_er_pct": 9.5472,
+      "mean_er_pct": 9.1976
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 6,
+      "post_count": 9,
+      "median_er_pct": 10.007,
+      "mean_er_pct": 9.7514
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 7,
+      "post_count": 12,
+      "median_er_pct": 8.1592,
+      "mean_er_pct": 8.8348
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 8,
+      "post_count": 10,
+      "median_er_pct": 9.1974,
+      "mean_er_pct": 9.0083
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 9,
+      "post_count": 14,
+      "median_er_pct": 8.3743,
+      "mean_er_pct": 8.5679
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 10,
+      "post_count": 7,
+      "median_er_pct": 8.6517,
+      "mean_er_pct": 9.3981
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 11,
+      "post_count": 9,
+      "median_er_pct": 9.0678,
+      "mean_er_pct": 8.8889
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 12,
+      "post_count": 131,
+      "median_er_pct": 8.6755,
+      "mean_er_pct": 9.1569
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 13,
+      "post_count": 109,
+      "median_er_pct": 8.7099,
+      "mean_er_pct": 9.0436
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 14,
+      "post_count": 10,
+      "median_er_pct": 8.8241,
+      "mean_er_pct": 9.1836
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 15,
+      "post_count": 6,
+      "median_er_pct": 8.6664,
+      "mean_er_pct": 8.9734
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 16,
+      "post_count": 16,
+      "median_er_pct": 8.5485,
+      "mean_er_pct": 8.8475
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 17,
+      "post_count": 118,
+      "median_er_pct": 9.0693,
+      "mean_er_pct": 9.3909
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 18,
+      "post_count": 123,
+      "median_er_pct": 8.2458,
+      "mean_er_pct": 8.7928
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 19,
+      "post_count": 117,
+      "median_er_pct": 8.638,
+      "mean_er_pct": 8.8845
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 20,
+      "post_count": 133,
+      "median_er_pct": 8.7477,
+      "mean_er_pct": 9.169
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 21,
+      "post_count": 117,
+      "median_er_pct": 9.4255,
+      "mean_er_pct": 9.4376
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 22,
+      "post_count": 21,
+      "median_er_pct": 9.9845,
+      "mean_er_pct": 9.7168
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Thursday",
+      "hour_of_day": 23,
+      "post_count": 21,
+      "median_er_pct": 9.3368,
+      "mean_er_pct": 9.1871
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 0,
+      "post_count": 4,
+      "median_er_pct": 9.1645,
+      "mean_er_pct": 9.1945
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 1,
+      "post_count": 13,
+      "median_er_pct": 8.3782,
+      "mean_er_pct": 9.4299
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 2,
+      "post_count": 9,
+      "median_er_pct": 8.2439,
+      "mean_er_pct": 9.677
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 3,
+      "post_count": 10,
+      "median_er_pct": 9.6674,
+      "mean_er_pct": 9.537
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 4,
+      "post_count": 13,
+      "median_er_pct": 9.4901,
+      "mean_er_pct": 8.5961
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 5,
+      "post_count": 11,
+      "median_er_pct": 8.6645,
+      "mean_er_pct": 8.6359
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 6,
+      "post_count": 6,
+      "median_er_pct": 10.4654,
+      "mean_er_pct": 10.1502
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 7,
+      "post_count": 9,
+      "median_er_pct": 9.9516,
+      "mean_er_pct": 10.5832
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 8,
+      "post_count": 3,
+      "median_er_pct": 6.8937,
+      "mean_er_pct": 7.1026
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 9,
+      "post_count": 7,
+      "median_er_pct": 9.0724,
+      "mean_er_pct": 9.2082
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 10,
+      "post_count": 12,
+      "median_er_pct": 8.1013,
+      "mean_er_pct": 8.5449
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 11,
+      "post_count": 12,
+      "median_er_pct": 8.1409,
+      "mean_er_pct": 8.6969
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 12,
+      "post_count": 121,
+      "median_er_pct": 8.4554,
+      "mean_er_pct": 8.7441
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 13,
+      "post_count": 113,
+      "median_er_pct": 8.4954,
+      "mean_er_pct": 8.8169
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 14,
+      "post_count": 14,
+      "median_er_pct": 7.9678,
+      "mean_er_pct": 8.5829
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 15,
+      "post_count": 4,
+      "median_er_pct": 9.7185,
+      "mean_er_pct": 9.6909
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 16,
+      "post_count": 13,
+      "median_er_pct": 8.4257,
+      "mean_er_pct": 8.7893
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 17,
+      "post_count": 134,
+      "median_er_pct": 8.9836,
+      "mean_er_pct": 9.1767
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 18,
+      "post_count": 129,
+      "median_er_pct": 8.537,
+      "mean_er_pct": 8.8005
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 19,
+      "post_count": 103,
+      "median_er_pct": 9.1436,
+      "mean_er_pct": 9.4253
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 20,
+      "post_count": 122,
+      "median_er_pct": 8.7369,
+      "mean_er_pct": 9.247
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 21,
+      "post_count": 127,
+      "median_er_pct": 8.6266,
+      "mean_er_pct": 8.8939
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 22,
+      "post_count": 7,
+      "median_er_pct": 6.9499,
+      "mean_er_pct": 7.7227
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Friday",
+      "hour_of_day": 23,
+      "post_count": 8,
+      "median_er_pct": 7.7722,
+      "mean_er_pct": 8.1756
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 0,
+      "post_count": 6,
+      "median_er_pct": 8.9108,
+      "mean_er_pct": 9.3017
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 1,
+      "post_count": 15,
+      "median_er_pct": 7.254,
+      "mean_er_pct": 8.1748
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 2,
+      "post_count": 6,
+      "median_er_pct": 8.7247,
+      "mean_er_pct": 9.545
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 3,
+      "post_count": 11,
+      "median_er_pct": 9.2854,
+      "mean_er_pct": 10.1217
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 4,
+      "post_count": 9,
+      "median_er_pct": 7.0221,
+      "mean_er_pct": 8.3908
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 5,
+      "post_count": 7,
+      "median_er_pct": 9.93,
+      "mean_er_pct": 10.9385
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 6,
+      "post_count": 12,
+      "median_er_pct": 7.8914,
+      "mean_er_pct": 8.3047
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 7,
+      "post_count": 8,
+      "median_er_pct": 9.1767,
+      "mean_er_pct": 9.4409
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 8,
+      "post_count": 7,
+      "median_er_pct": 8.0666,
+      "mean_er_pct": 7.9987
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 9,
+      "post_count": 12,
+      "median_er_pct": 8.5359,
+      "mean_er_pct": 9.3168
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 10,
+      "post_count": 5,
+      "median_er_pct": 7.0438,
+      "mean_er_pct": 7.332
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 11,
+      "post_count": 14,
+      "median_er_pct": 9.4141,
+      "mean_er_pct": 9.0424
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 12,
+      "post_count": 114,
+      "median_er_pct": 8.7725,
+      "mean_er_pct": 9.096
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 13,
+      "post_count": 123,
+      "median_er_pct": 8.7603,
+      "mean_er_pct": 9.002
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 14,
+      "post_count": 10,
+      "median_er_pct": 9.7658,
+      "mean_er_pct": 9.9056
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 15,
+      "post_count": 9,
+      "median_er_pct": 9.4592,
+      "mean_er_pct": 10.0938
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 16,
+      "post_count": 10,
+      "median_er_pct": 10.2002,
+      "mean_er_pct": 10.2604
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 17,
+      "post_count": 113,
+      "median_er_pct": 8.8036,
+      "mean_er_pct": 9.1254
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 18,
+      "post_count": 118,
+      "median_er_pct": 8.0901,
+      "mean_er_pct": 8.5953
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 19,
+      "post_count": 124,
+      "median_er_pct": 8.5969,
+      "mean_er_pct": 9.0756
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 20,
+      "post_count": 120,
+      "median_er_pct": 8.3834,
+      "mean_er_pct": 8.9648
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 21,
+      "post_count": 125,
+      "median_er_pct": 8.3391,
+      "mean_er_pct": 8.5351
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 22,
+      "post_count": 8,
+      "median_er_pct": 9.8765,
+      "mean_er_pct": 9.9816
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Saturday",
+      "hour_of_day": 23,
+      "post_count": 12,
+      "median_er_pct": 9.6774,
+      "mean_er_pct": 9.5796
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 0,
+      "post_count": 9,
+      "median_er_pct": 8.9826,
+      "mean_er_pct": 10.4702
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 1,
+      "post_count": 11,
+      "median_er_pct": 8.6766,
+      "mean_er_pct": 9.0754
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 2,
+      "post_count": 7,
+      "median_er_pct": 9.4055,
+      "mean_er_pct": 10.8933
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 3,
+      "post_count": 9,
+      "median_er_pct": 9.0228,
+      "mean_er_pct": 8.9476
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 4,
+      "post_count": 8,
+      "median_er_pct": 9.2691,
+      "mean_er_pct": 9.4426
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 5,
+      "post_count": 18,
+      "median_er_pct": 9.3862,
+      "mean_er_pct": 9.1899
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 6,
+      "post_count": 10,
+      "median_er_pct": 10.1104,
+      "mean_er_pct": 10.2384
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 7,
+      "post_count": 14,
+      "median_er_pct": 8.7488,
+      "mean_er_pct": 8.5032
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 8,
+      "post_count": 15,
+      "median_er_pct": 8.9118,
+      "mean_er_pct": 8.8974
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 9,
+      "post_count": 6,
+      "median_er_pct": 10.32,
+      "mean_er_pct": 9.3026
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 10,
+      "post_count": 8,
+      "median_er_pct": 12.3747,
+      "mean_er_pct": 12.0361
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 11,
+      "post_count": 6,
+      "median_er_pct": 9.6152,
+      "mean_er_pct": 9.4155
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 12,
+      "post_count": 114,
+      "median_er_pct": 8.932,
+      "mean_er_pct": 9.2911
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 13,
+      "post_count": 112,
+      "median_er_pct": 8.887,
+      "mean_er_pct": 9.4392
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 14,
+      "post_count": 7,
+      "median_er_pct": 8.5538,
+      "mean_er_pct": 8.2239
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 15,
+      "post_count": 10,
+      "median_er_pct": 6.9377,
+      "mean_er_pct": 7.8721
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 16,
+      "post_count": 9,
+      "median_er_pct": 11.2202,
+      "mean_er_pct": 10.4896
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 17,
+      "post_count": 125,
+      "median_er_pct": 8.7351,
+      "mean_er_pct": 9.1396
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 18,
+      "post_count": 148,
+      "median_er_pct": 8.9218,
+      "mean_er_pct": 9.3408
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 19,
+      "post_count": 124,
+      "median_er_pct": 9.0645,
+      "mean_er_pct": 9.1684
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 20,
+      "post_count": 141,
+      "median_er_pct": 9.6738,
+      "mean_er_pct": 9.4728
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 21,
+      "post_count": 110,
+      "median_er_pct": 7.7131,
+      "mean_er_pct": 8.3417
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 22,
+      "post_count": 10,
+      "median_er_pct": 7.3087,
+      "mean_er_pct": 7.2695
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Sunday",
+      "hour_of_day": 23,
+      "post_count": 12,
+      "median_er_pct": 10.2243,
+      "mean_er_pct": 10.4248
+    }
+  ],
+  "monthly_trend": [
+    {
+      "year_month": "2025-11",
+      "post_count": 43,
+      "total_views": 1852658,
+      "total_interactions": 155881,
+      "mean_er_pct": 8.6091
+    },
+    {
+      "year_month": "2025-12",
+      "post_count": 359,
+      "total_views": 24467684,
+      "total_interactions": 2195762,
+      "mean_er_pct": 9.0851
+    },
+    {
+      "year_month": "2026-01",
+      "post_count": 484,
+      "total_views": 32838720,
+      "total_interactions": 2884061,
+      "mean_er_pct": 9.1359
+    },
+    {
+      "year_month": "2026-02",
+      "post_count": 344,
+      "total_views": 17405050,
+      "total_interactions": 1562367,
+      "mean_er_pct": 8.8006
+    },
+    {
+      "year_month": "2026-03",
+      "post_count": 380,
+      "total_views": 25853994,
+      "total_interactions": 2555837,
+      "mean_er_pct": 9.4167
+    },
+    {
+      "year_month": "2026-04",
+      "post_count": 397,
+      "total_views": 24977788,
+      "total_interactions": 2430600,
+      "mean_er_pct": 9.0269
+    },
+    {
+      "year_month": "2026-05",
+      "post_count": 400,
+      "total_views": 29632173,
+      "total_interactions": 2700387,
+      "mean_er_pct": 9.0562
+    },
+    {
+      "year_month": "2026-06",
+      "post_count": 354,
+      "total_views": 17934569,
+      "total_interactions": 1574934,
+      "mean_er_pct": 9.2518
+    },
+    {
+      "year_month": "2026-07",
+      "post_count": 398,
+      "total_views": 27265403,
+      "total_interactions": 2559362,
+      "mean_er_pct": 9.1708
+    },
+    {
+      "year_month": "2026-08",
+      "post_count": 442,
+      "total_views": 21832726,
+      "total_interactions": 2098157,
+      "mean_er_pct": 9.1177
+    },
+    {
+      "year_month": "2026-09",
+      "post_count": 392,
+      "total_views": 30785882,
+      "total_interactions": 2756274,
+      "mean_er_pct": 9.1219
+    },
+    {
+      "year_month": "2026-10",
+      "post_count": 443,
+      "total_views": 33868386,
+      "total_interactions": 3131631,
+      "mean_er_pct": 9.1614
+    },
+    {
+      "year_month": "2026-11",
+      "post_count": 338,
+      "total_views": 20376873,
+      "total_interactions": 1885988,
+      "mean_er_pct": 9.2109
+    }
+  ],
+  "verification_sample_10": [
+    {
+      "sample_index": 1,
+      "post_id": "FP_03657",
+      "platform": "X",
+      "content_type": "Meme",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "total_interactions": 0,
+      "pipeline_engagement_rate": NaN,
+      "manual_calculated_rate": NaN,
+      "formula_string": "0 views -> rate is NULL",
+      "is_formula_verified": 1
+    },
+    {
+      "sample_index": 2,
+      "post_id": "FP_01541",
+      "platform": "Instagram",
+      "content_type": "Reel/Short",
+      "views": 109721,
+      "likes": 7052,
+      "comments": 752,
+      "shares": 1353,
+      "saves": 1343,
+      "total_interactions": 10500,
+      "pipeline_engagement_rate": 9.5697,
+      "manual_calculated_rate": 9.5697,
+      "formula_string": "(7052 + 752 + 1353 + 1343) / 109721 * 100 = 9.5697%",
+      "is_formula_verified": 1
+    },
+    {
+      "sample_index": 3,
+      "post_id": "FP_04102",
+      "platform": "Instagram",
+      "content_type": "Reel/Short",
+      "views": 65634,
+      "likes": 4679,
+      "comments": 572,
+      "shares": 1530,
+      "saves": 884,
+      "total_interactions": 7665,
+      "pipeline_engagement_rate": 11.6784,
+      "manual_calculated_rate": 11.6784,
+      "formula_string": "(4679 + 572 + 1530 + 884) / 65634 * 100 = 11.6784%",
+      "is_formula_verified": 1
+    },
+    {
+      "sample_index": 4,
+      "post_id": "FP_02013",
+      "platform": "Instagram",
+      "content_type": "Match Highlights",
+      "views": 20536,
+      "likes": 1193,
+      "comments": 188,
+      "shares": 377,
+      "saves": 372,
+      "total_interactions": 2130,
+      "pipeline_engagement_rate": 10.372,
+      "manual_calculated_rate": 10.372,
+      "formula_string": "(1193 + 188 + 377 + 372) / 20536 * 100 = 10.3720%",
+      "is_formula_verified": 1
+    },
+    {
+      "sample_index": 5,
+      "post_id": "FP_03250",
+      "platform": "X",
+      "content_type": "Reel/Short",
+      "views": 21004,
+      "likes": 1343,
+      "comments": 249,
+      "shares": 1126,
+      "saves": 72,
+      "total_interactions": 2790,
+      "pipeline_engagement_rate": 13.2832,
+      "manual_calculated_rate": 13.2832,
+      "formula_string": "(1343 + 249 + 1126 + 72) / 21004 * 100 = 13.2832%",
+      "is_formula_verified": 1
+    },
+    {
+      "sample_index": 6,
+      "post_id": "FP_02306",
+      "platform": "YouTube",
+      "content_type": "Live Stream",
+      "views": 6378,
+      "likes": 391,
+      "comments": 133,
+      "shares": 28,
+      "saves": 26,
+      "total_interactions": 578,
+      "pipeline_engagement_rate": 9.0624,
+      "manual_calculated_rate": 9.0624,
+      "formula_string": "(391 + 133 + 28 + 26) / 6378 * 100 = 9.0624%",
+      "is_formula_verified": 1
+    },
+    {
+      "sample_index": 7,
+      "post_id": "FP_04445",
+      "platform": "Instagram",
+      "content_type": "Behind the Scenes",
+      "views": 11260,
+      "likes": 504,
+      "comments": 103,
+      "shares": 64,
+      "saves": 332,
+      "total_interactions": 1003,
+      "pipeline_engagement_rate": 8.9076,
+      "manual_calculated_rate": 8.9076,
+      "formula_string": "(504 + 103 + 64 + 332) / 11260 * 100 = 8.9076%",
+      "is_formula_verified": 1
+    },
+    {
+      "sample_index": 8,
+      "post_id": "FP_00703",
+      "platform": "YouTube",
+      "content_type": "Poll",
+      "views": 41958,
+      "likes": 986,
+      "comments": 1222,
+      "shares": 48,
+      "saves": 56,
+      "total_interactions": 2312,
+      "pipeline_engagement_rate": 5.5103,
+      "manual_calculated_rate": 5.5103,
+      "formula_string": "(986 + 1222 + 48 + 56) / 41958 * 100 = 5.5103%",
+      "is_formula_verified": 1
+    },
+    {
+      "sample_index": 9,
+      "post_id": "FP_02655",
+      "platform": "Instagram",
+      "content_type": "Behind the Scenes",
+      "views": 23256,
+      "likes": 1401,
+      "comments": 214,
+      "shares": 374,
+      "saves": 577,
+      "total_interactions": 2566,
+      "pipeline_engagement_rate": 11.0337,
+      "manual_calculated_rate": 11.0337,
+      "formula_string": "(1401 + 214 + 374 + 577) / 23256 * 100 = 11.0337%",
+      "is_formula_verified": 1
+    },
+    {
+      "sample_index": 10,
+      "post_id": "FP_02028",
+      "platform": "Instagram",
+      "content_type": "Reel/Short",
+      "views": 10622,
+      "likes": 843,
+      "comments": 92,
+      "shares": 212,
+      "saves": 233,
+      "total_interactions": 1380,
+      "pipeline_engagement_rate": 12.9919,
+      "manual_calculated_rate": 12.9919,
+      "formula_string": "(843 + 92 + 212 + 233) / 10622 * 100 = 12.9919%",
+      "is_formula_verified": 1
+    }
+  ],
+  "sample_posts": [
+    {
+      "post_id": "FP_04292",
+      "platform": "X",
+      "content_type": "Poll",
+      "title": "[POLL] Who was the MVP? Mic'd up on the pitch",
+      "posted_at": "2026-03-04 08:11:34",
+      "views": 3149605,
+      "likes": 100794,
+      "comments": 130337,
+      "shares": 44131,
+      "saves": 1575,
+      "total_interactions": 276837,
+      "engagement_rate": 8.7896,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_04131",
+      "platform": "YouTube",
+      "content_type": "Trailer",
+      "title": "Golden Glove Masterclass: 11 saves in one single match",
+      "posted_at": "2026-10-22 17:16:43",
+      "views": 2683347,
+      "likes": 151373,
+      "comments": 34625,
+      "shares": 35800,
+      "saves": 12014,
+      "total_interactions": 233812,
+      "engagement_rate": 8.7134,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_01169",
+      "platform": "YouTube",
+      "content_type": "Match Highlights",
+      "title": "When the script gets thrown out: 5 legendary unscripted moments",
+      "posted_at": "2026-11-08 17:58:12",
+      "views": 2660506,
+      "likes": 127795,
+      "comments": 21868,
+      "shares": 34825,
+      "saves": 10752,
+      "total_interactions": 195240,
+      "engagement_rate": 7.3385,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_03581",
+      "platform": "X",
+      "content_type": "Interview",
+      "title": "Mic'd up on the pitch: Hilarious banter with the referee",
+      "posted_at": "2026-09-06 21:36:47",
+      "views": 2488296,
+      "likes": 83137,
+      "comments": 42705,
+      "shares": 59189,
+      "saves": 3293,
+      "total_interactions": 188324,
+      "engagement_rate": 7.5684,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_01046",
+      "platform": "Instagram",
+      "content_type": "Live Stream",
+      "title": "[LIVE STREAM] World Tour Announcement & Official Ticket Presale Details",
+      "posted_at": "2026-05-08 21:47:08",
+      "views": 2476382,
+      "likes": 171781,
+      "comments": 47170,
+      "shares": 18805,
+      "saves": 20673,
+      "total_interactions": 258429,
+      "engagement_rate": 10.4357,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_02030",
+      "platform": "X",
+      "content_type": "Meme",
+      "title": "No way they did this \ud83d\ude02 Monster slam dunk from the free throw li",
+      "posted_at": "2025-12-15 19:45:22",
+      "views": 2144284,
+      "likes": 138516,
+      "comments": 16463,
+      "shares": 112914,
+      "saves": 5861,
+      "total_interactions": 273754,
+      "engagement_rate": 12.7667,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_03291",
+      "platform": "YouTube",
+      "content_type": "Reel/Short",
+      "title": "[QUICK CLIP] Monster slam dunk from the free throw line in Game 7...",
+      "posted_at": "2026-05-23 05:24:11",
+      "views": 2074401,
+      "likes": 121423,
+      "comments": 26238,
+      "shares": 47549,
+      "saves": 32689,
+      "total_interactions": 227899,
+      "engagement_rate": 10.9863,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_01399",
+      "platform": "Instagram",
+      "content_type": "Match Highlights",
+      "title": "Rating the funniest fan memes about Episode 4",
+      "posted_at": "2026-10-22 19:46:16",
+      "views": 2073113,
+      "likes": 60775,
+      "comments": 12028,
+      "shares": 32481,
+      "saves": 31230,
+      "total_interactions": 136514,
+      "engagement_rate": 6.585,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_00227",
+      "platform": "Instagram",
+      "content_type": "Meme",
+      "title": "No way they did this \ud83d\ude02 Unbelievable 90th minute stoppage time w",
+      "posted_at": "2026-07-09 13:14:51",
+      "views": 1994944,
+      "likes": 160979,
+      "comments": 7448,
+      "shares": 28982,
+      "saves": 23753,
+      "total_interactions": 221162,
+      "engagement_rate": 11.0861,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_02853",
+      "platform": "X",
+      "content_type": "Interview",
+      "title": "Cast bloopers and hilarious outtakes from Season Finale",
+      "posted_at": "2026-05-10 17:38:06",
+      "views": 1981894,
+      "likes": 69995,
+      "comments": 21955,
+      "shares": 42457,
+      "saves": 3314,
+      "total_interactions": 137721,
+      "engagement_rate": 6.949,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_03311",
+      "platform": "X",
+      "content_type": "Trailer",
+      "title": "Exclusive Red Carpet interviews from the World Premiere",
+      "posted_at": "2025-12-22 12:36:11",
+      "views": 1907904,
+      "likes": 56424,
+      "comments": 20023,
+      "shares": 49778,
+      "saves": 2349,
+      "total_interactions": 128574,
+      "engagement_rate": 6.739,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_01101",
+      "platform": "Instagram",
+      "content_type": "Meme",
+      "title": "No way they did this \ud83d\ude02 Official Soundtrack release listening pa",
+      "posted_at": "2026-05-03 13:36:22",
+      "views": 1842118,
+      "likes": 88436,
+      "comments": 12561,
+      "shares": 32008,
+      "saves": 22630,
+      "total_interactions": 155635,
+      "engagement_rate": 8.4487,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_04904",
+      "platform": "X",
+      "content_type": "Reel/Short",
+      "title": "[QUICK CLIP] Exclusive 1-on-1: Discussing the controversial finale t...",
+      "posted_at": "2025-12-25 21:57:57",
+      "views": 1697254,
+      "likes": 41702,
+      "comments": 13178,
+      "shares": 31442,
+      "saves": 3784,
+      "total_interactions": 90106,
+      "engagement_rate": 5.3089,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_04117",
+      "platform": "YouTube",
+      "content_type": "Reel/Short",
+      "title": "[QUICK CLIP] World Record broken! The fastest 100m sprint in modern ...",
+      "posted_at": "2026-03-21 17:29:32",
+      "views": 1675789,
+      "likes": 98018,
+      "comments": 19677,
+      "shares": 46681,
+      "saves": 34401,
+      "total_interactions": 198777,
+      "engagement_rate": 11.8617,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_03013",
+      "platform": "X",
+      "content_type": "Match Highlights",
+      "title": "Street interview challenge: How well do fans know their idols?",
+      "posted_at": "2026-09-19 19:52:37",
+      "views": 1607513,
+      "likes": 50307,
+      "comments": 11903,
+      "shares": 29010,
+      "saves": 1817,
+      "total_interactions": 93037,
+      "engagement_rate": 5.7876,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_00098",
+      "platform": "X",
+      "content_type": "Trailer",
+      "title": "Sensational 40-yard free kick curler into the top corner",
+      "posted_at": "2026-06-08 03:58:02",
+      "views": 1589927,
+      "likes": 56639,
+      "comments": 13944,
+      "shares": 31176,
+      "saves": 2623,
+      "total_interactions": 104382,
+      "engagement_rate": 6.5652,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_02039",
+      "platform": "YouTube",
+      "content_type": "Poll",
+      "title": "[POLL] Who was the MVP? Exclusive Red Carpet interviews from the World Premiere",
+      "posted_at": "2026-09-18 16:59:37",
+      "views": 1519211,
+      "likes": 30384,
+      "comments": 56142,
+      "shares": 6381,
+      "saves": 1814,
+      "total_interactions": 94721,
+      "engagement_rate": 6.2349,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_04100",
+      "platform": "X",
+      "content_type": "Reel/Short",
+      "title": "[QUICK CLIP] Cast bloopers and hilarious outtakes from Season Finale...",
+      "posted_at": "2026-01-10 21:21:10",
+      "views": 1518478,
+      "likes": 62514,
+      "comments": 5753,
+      "shares": 34315,
+      "saves": 2070,
+      "total_interactions": 104652,
+      "engagement_rate": 6.8919,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_04799",
+      "platform": "YouTube",
+      "content_type": "Behind the Scenes",
+      "title": "[BTS Exclusive] Last-over thriller finish: 6 needed off 1 ball in the Grand Final",
+      "posted_at": "2026-03-02 16:36:27",
+      "views": 1497203,
+      "likes": 96623,
+      "comments": 15197,
+      "shares": 13425,
+      "saves": 26080,
+      "total_interactions": 151325,
+      "engagement_rate": 10.1072,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_02917",
+      "platform": "Instagram",
+      "content_type": "Reel/Short",
+      "title": "[QUICK CLIP] Fan Q&A Live: Answering your wildest theories and spoil...",
+      "posted_at": "2026-01-29 18:24:06",
+      "views": 1478259,
+      "likes": 53833,
+      "comments": 8577,
+      "shares": 22006,
+      "saves": 25815,
+      "total_interactions": 110231,
+      "engagement_rate": 7.4568,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_00877",
+      "platform": "YouTube",
+      "content_type": "Trailer",
+      "title": "Mic'd up on the pitch: Hilarious banter with the referee",
+      "posted_at": "2026-04-29 14:34:19",
+      "views": 1474035,
+      "likes": 94782,
+      "comments": 22845,
+      "shares": 22354,
+      "saves": 14323,
+      "total_interactions": 154304,
+      "engagement_rate": 10.4681,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_03195",
+      "platform": "X",
+      "content_type": "Match Highlights",
+      "title": "Official Teaser Trailer: The blockbuster sequel everyone was waiting for",
+      "posted_at": "2026-01-18 13:58:57",
+      "views": 1470443,
+      "likes": 63945,
+      "comments": 9700,
+      "shares": 51700,
+      "saves": 2121,
+      "total_interactions": 127466,
+      "engagement_rate": 8.6685,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_01308",
+      "platform": "YouTube",
+      "content_type": "Match Highlights",
+      "title": "Inside the tunnel: Pre-match team talk with the Captain",
+      "posted_at": "2026-04-04 17:26:07",
+      "views": 1445142,
+      "likes": 81201,
+      "comments": 10096,
+      "shares": 15943,
+      "saves": 7696,
+      "total_interactions": 114936,
+      "engagement_rate": 7.9533,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_03717",
+      "platform": "Instagram",
+      "content_type": "Reel/Short",
+      "title": "[QUICK CLIP] Behind the scenes of that jaw-dropping CGI stadium sequ...",
+      "posted_at": "2026-09-16 21:07:57",
+      "views": 1438500,
+      "likes": 121476,
+      "comments": 7094,
+      "shares": 15050,
+      "saves": 28919,
+      "total_interactions": 172539,
+      "engagement_rate": 11.9944,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_02994",
+      "platform": "X",
+      "content_type": "Poll",
+      "title": "[POLL] Who was the MVP? Tactical breakdown",
+      "posted_at": "2026-09-12 06:33:42",
+      "views": 1392285,
+      "likes": 25289,
+      "comments": 45286,
+      "shares": 5011,
+      "saves": 696,
+      "total_interactions": 76282,
+      "engagement_rate": 5.4789,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_02543",
+      "platform": "X",
+      "content_type": "Match Highlights",
+      "title": "Unbelievable 90th minute stoppage time winner in El Clasico!",
+      "posted_at": "2026-07-30 17:37:38",
+      "views": 1361503,
+      "likes": 48520,
+      "comments": 9567,
+      "shares": 38616,
+      "saves": 4460,
+      "total_interactions": 101163,
+      "engagement_rate": 7.4302,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_01382",
+      "platform": "YouTube",
+      "content_type": "Reel/Short",
+      "title": "[QUICK CLIP] Golden Glove Masterclass: 11 saves in one single match...",
+      "posted_at": "2026-04-19 12:52:34",
+      "views": 1357254,
+      "likes": 122537,
+      "comments": 14552,
+      "shares": 20596,
+      "saves": 12810,
+      "total_interactions": 170495,
+      "engagement_rate": 12.5618,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_03961",
+      "platform": "Instagram",
+      "content_type": "Reel/Short",
+      "title": "[QUICK CLIP] Rookie sensation drops 45 points in playoff debut...",
+      "posted_at": "2026-01-03 17:01:10",
+      "views": 1347754,
+      "likes": 93819,
+      "comments": 11096,
+      "shares": 15858,
+      "saves": 30600,
+      "total_interactions": 151373,
+      "engagement_rate": 11.2315,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_02026",
+      "platform": "YouTube",
+      "content_type": "Behind the Scenes",
+      "title": "[BTS Exclusive] Fan Q&A Live: Answering your wildest theories and spoilers",
+      "posted_at": "2025-12-07 18:00:28",
+      "views": 1345306,
+      "likes": 33596,
+      "comments": 8431,
+      "shares": 14951,
+      "saves": 25016,
+      "total_interactions": 81994,
+      "engagement_rate": 6.0948,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_00275",
+      "platform": "YouTube",
+      "content_type": "Match Highlights",
+      "title": "Golden Glove Masterclass: 11 saves in one single match",
+      "posted_at": "2026-05-17 18:30:24",
+      "views": 1322824,
+      "likes": 50883,
+      "comments": 11376,
+      "shares": 11340,
+      "saves": 5398,
+      "total_interactions": 78997,
+      "engagement_rate": 5.9718,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_02519",
+      "platform": "X",
+      "content_type": "Match Highlights",
+      "title": "Live acoustic performance: Stripped-down version of the global hit",
+      "posted_at": "2026-01-24 20:11:08",
+      "views": 1316204,
+      "likes": 48923,
+      "comments": 12116,
+      "shares": 25161,
+      "saves": 1610,
+      "total_interactions": 87810,
+      "engagement_rate": 6.6715,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_04697",
+      "platform": "Instagram",
+      "content_type": "Match Highlights",
+      "title": "Mic'd up on the pitch: Hilarious banter with the referee",
+      "posted_at": "2026-09-26 20:22:18",
+      "views": 1305385,
+      "likes": 78761,
+      "comments": 8679,
+      "shares": 14699,
+      "saves": 19225,
+      "total_interactions": 121364,
+      "engagement_rate": 9.2972,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_01768",
+      "platform": "X",
+      "content_type": "Meme",
+      "title": "No way they did this \ud83d\ude02 Super Over drama: Every ball, every boun",
+      "posted_at": "2026-03-05 18:03:41",
+      "views": 1305361,
+      "likes": 54552,
+      "comments": 8543,
+      "shares": 36810,
+      "saves": 3825,
+      "total_interactions": 103730,
+      "engagement_rate": 7.9465,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_01667",
+      "platform": "Instagram",
+      "content_type": "Behind the Scenes",
+      "title": "[BTS Exclusive] Director's cut breakdown: Hidden easter eggs revealed",
+      "posted_at": "2026-02-08 20:33:25",
+      "views": 1298171,
+      "likes": 83462,
+      "comments": 16711,
+      "shares": 10701,
+      "saves": 30365,
+      "total_interactions": 141239,
+      "engagement_rate": 10.8798,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_00174",
+      "platform": "X",
+      "content_type": "Reel/Short",
+      "title": "[QUICK CLIP] Celebrity speed quiz: 60 seconds to answer 20 fan quest...",
+      "posted_at": "2026-10-18 20:41:06",
+      "views": 1294334,
+      "likes": 87532,
+      "comments": 9948,
+      "shares": 61462,
+      "saves": 5311,
+      "total_interactions": 164253,
+      "engagement_rate": 12.6902,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_03695",
+      "platform": "Instagram",
+      "content_type": "Meme",
+      "title": "No way they did this \ud83d\ude02 UFC Knockout of the Year contender - Slo",
+      "posted_at": "2026-08-16 19:09:21",
+      "views": 1273613,
+      "likes": 83056,
+      "comments": 7176,
+      "shares": 21058,
+      "saves": 30892,
+      "total_interactions": 142182,
+      "engagement_rate": 11.1637,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_02332",
+      "platform": "X",
+      "content_type": "Reel/Short",
+      "title": "[QUICK CLIP] Last-over thriller finish: 6 needed off 1 ball in the G...",
+      "posted_at": "2026-08-09 19:34:13",
+      "views": 1270688,
+      "likes": 87014,
+      "comments": 6505,
+      "shares": 44685,
+      "saves": 3706,
+      "total_interactions": 141910,
+      "engagement_rate": 11.168,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_01788",
+      "platform": "YouTube",
+      "content_type": "Match Highlights",
+      "title": "Incredible hat-trick! Full Match Highlights & Post-Match Reaction",
+      "posted_at": "2026-09-20 12:08:12",
+      "views": 1270256,
+      "likes": 54003,
+      "comments": 9696,
+      "shares": 15139,
+      "saves": 8613,
+      "total_interactions": 87451,
+      "engagement_rate": 6.8845,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_03951",
+      "platform": "X",
+      "content_type": "Live Stream",
+      "title": "[LIVE STREAM] When the script gets thrown out: 5 legendary unscripted moments",
+      "posted_at": "2026-04-25 06:16:49",
+      "views": 1250870,
+      "likes": 41031,
+      "comments": 26143,
+      "shares": 22136,
+      "saves": 708,
+      "total_interactions": 90018,
+      "engagement_rate": 7.1964,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_03344",
+      "platform": "Instagram",
+      "content_type": "Reel/Short",
+      "title": "[QUICK CLIP] Official Soundtrack release listening party - Track by ...",
+      "posted_at": "2026-10-25 17:47:29",
+      "views": 1245704,
+      "likes": 120088,
+      "comments": 13504,
+      "shares": 16647,
+      "saves": 38649,
+      "total_interactions": 188888,
+      "engagement_rate": 15.1632,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_04960",
+      "platform": "X",
+      "content_type": "Reel/Short",
+      "title": "[QUICK CLIP] World Tour Announcement & Official Ticket Presale Detai...",
+      "posted_at": "2026-07-24 03:53:00",
+      "views": 1231364,
+      "likes": 56740,
+      "comments": 12385,
+      "shares": 38826,
+      "saves": 4676,
+      "total_interactions": 112627,
+      "engagement_rate": 9.1465,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_01256",
+      "platform": "Instagram",
+      "content_type": "Behind the Scenes",
+      "title": "[BTS Exclusive] Golden Glove Masterclass: 11 saves in one single match",
+      "posted_at": "2026-05-14 14:31:48",
+      "views": 1228266,
+      "likes": 42758,
+      "comments": 8476,
+      "shares": 8186,
+      "saves": 28008,
+      "total_interactions": 87428,
+      "engagement_rate": 7.118,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_00281",
+      "platform": "Instagram",
+      "content_type": "Trailer",
+      "title": "Sensational 40-yard free kick curler into the top corner",
+      "posted_at": "2026-06-18 04:04:30",
+      "views": 1224019,
+      "likes": 72369,
+      "comments": 9617,
+      "shares": 13404,
+      "saves": 2653,
+      "total_interactions": 98043,
+      "engagement_rate": 8.0099,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_04627",
+      "platform": "Instagram",
+      "content_type": "Reel/Short",
+      "title": "[QUICK CLIP] Last-over thriller finish: 6 needed off 1 ball in the G...",
+      "posted_at": "2026-04-11 13:46:48",
+      "views": 1216383,
+      "likes": 96426,
+      "comments": 5602,
+      "shares": 13922,
+      "saves": 22030,
+      "total_interactions": 137980,
+      "engagement_rate": 11.3435,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_00503",
+      "platform": "YouTube",
+      "content_type": "Match Highlights",
+      "title": "Street interview challenge: How well do fans know their idols?",
+      "posted_at": "2026-10-01 18:55:54",
+      "views": 1208488,
+      "likes": 51705,
+      "comments": 10208,
+      "shares": 15052,
+      "saves": 10042,
+      "total_interactions": 87007,
+      "engagement_rate": 7.1997,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_01625",
+      "platform": "YouTube",
+      "content_type": "Match Highlights",
+      "title": "Mic'd up on the pitch: Hilarious banter with the referee",
+      "posted_at": "2026-07-25 20:16:21",
+      "views": 1207052,
+      "likes": 51256,
+      "comments": 12750,
+      "shares": 26702,
+      "saves": 13559,
+      "total_interactions": 104267,
+      "engagement_rate": 8.6382,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_01883",
+      "platform": "X",
+      "content_type": "Trailer",
+      "title": "Celebrity speed quiz: 60 seconds to answer 20 fan questions",
+      "posted_at": "2026-07-16 18:06:22",
+      "views": 1198516,
+      "likes": 49399,
+      "comments": 9539,
+      "shares": 36405,
+      "saves": 2712,
+      "total_interactions": 98055,
+      "engagement_rate": 8.1814,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_04955",
+      "platform": "X",
+      "content_type": "Reel/Short",
+      "title": "[QUICK CLIP] World Tour Announcement & Official Ticket Presale Detai...",
+      "posted_at": "2026-07-20 13:55:15",
+      "views": 1195236,
+      "likes": 64510,
+      "comments": 10974,
+      "shares": 39628,
+      "saves": 4616,
+      "total_interactions": 119728,
+      "engagement_rate": 10.0171,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_04395",
+      "platform": "YouTube",
+      "content_type": "Reel/Short",
+      "title": "[QUICK CLIP] Director's cut breakdown: Hidden easter eggs revealed...",
+      "posted_at": "2026-01-22 08:02:09",
+      "views": 1161867,
+      "likes": 72359,
+      "comments": 15436,
+      "shares": 38670,
+      "saves": 11993,
+      "total_interactions": 138458,
+      "engagement_rate": 11.9169,
+      "is_viral_outlier": 1
+    },
+    {
+      "post_id": "FP_04995",
+      "platform": "YouTube",
+      "content_type": "Meme",
+      "title": "No way they did this \ud83d\ude02 Street interview challenge: How well do ",
+      "posted_at": "2026-01-10 21:58:13",
+      "views": 1157144,
+      "likes": 40014,
+      "comments": 2975,
+      "shares": 16786,
+      "saves": 11431,
+      "total_interactions": 71206,
+      "engagement_rate": 6.1536,
+      "is_viral_outlier": 1
+    }
+  ]
+}
