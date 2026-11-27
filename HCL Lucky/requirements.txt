@@ -1,0 +1,9 @@
+# FanPulse Project Dependencies
+# Author: Lucky Sharma | Assignment: HCL Tech Data Analyst
+
+pandas>=2.2.0
+numpy>=1.26.0
+flask>=3.0.0
+pytest>=8.0.0
+playwright>=1.40.0
+matplotlib>=3.8.0
