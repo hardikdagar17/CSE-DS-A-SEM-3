@@ -1,14 +1,14 @@
 issue_type,description,records_affected,action_taken,records_before,records_after,timestamp
-Duplicates,Duplicate post_id records and identical duplicate rows,50,Removed duplicate rows keeping first occurrence,5200,5150,2026-11-27 12:00:47
-Text Inconsistency,"Inconsistent casing, trailing whitespace, and legacy aliases in platform",4912,"Trimmed whitespace, standardized to canonical names ['YouTube', 'Instagram', 'X'], mapped 'Twitter' to 'X'",5150,5150,2026-11-27 12:00:47
-Text Inconsistency,"Inconsistent casing, whitespace, and 'reels' aliases in content_type",809,"Standardized to 8 canonical categories: Match Highlights, Reel/Short, Behind the Scenes, Interview, Live Stream, Meme, Poll, Trailer",5150,5150,2026-11-27 12:00:47
-Missing Values,Null or missing post titles,49,Imputed missing titles with placeholder '[Exclusive Untitled Post]',5150,5150,2026-11-27 12:00:47
-Missing Values,Null values in followers_at_post count,29,"Imputed with channel median follower benchmark (1,010,876)",5150,5150,2026-11-27 12:00:47
-Missing Values,Null values in post views metric,41,Treated as unpublished/failed upload: set views to 0 with NULL engagement rate,5150,5150,2026-11-27 12:00:47
-Missing Values,"Null values across likes, comments, shares, or saves",44,Imputed missing interaction metrics with 0,5150,5150,2026-11-27 12:00:47
-Negative Counts,Corrupted negative metric values in views and interaction counts,51,Normalized sign errors by converting negative integers to absolute values,5150,5150,2026-11-27 12:00:47
-Inconsistent Counts,Impossible metric condition where interactions exceeded total views,43,Re-scaled interaction counts proportionally to realistic ceiling (<= 35% of post views),5150,5150,2026-11-27 12:00:47
-Mixed Date Formats,"Mixed date timestamp formats (US slashes, EU dashes, ISO-T, 12-hr AM/PM)",620,Standardized all timestamps to ISO 8601 (YYYY-MM-DD HH:MM:SS) and extracted calendar features,5150,5150,2026-11-27 12:00:47
-Deleted Posts,"Posts flagged as deleted due to takedowns, embargoes, or moderation",156,Quarantined into separate archival table 'deleted_posts.csv' and excluded from active KPI analysis,5150,4994,2026-11-27 12:00:47
-Zero Views Handling,Posts with zero views (unpublished / zero reach),120,Assigned NULL (NaN) engagement rate to guard against division-by-zero; excluded from KPI averages,5150,5150,2026-11-27 12:00:47
-Viral Outliers,"Viral outlier view spikes exceeding Tukey's IQR fence (Q3 + 1.5*IQR = 82,853 views)",388,Flagged in column 'is_viral_outlier' and exported to 'outliers_flagged.csv' for dual-baseline tracking,4994,4994,2026-11-27 12:00:47
+Duplicates,Duplicate post_id records and identical duplicate rows,50,Removed duplicate rows keeping first occurrence,5200,5150,2026-11-27 12:07:35
+Text Inconsistency,"Inconsistent casing, trailing whitespace, and legacy aliases in platform",4912,"Trimmed whitespace, standardized to canonical names ['YouTube', 'Instagram', 'X'], mapped 'Twitter' to 'X'",5150,5150,2026-11-27 12:07:35
+Text Inconsistency,"Inconsistent casing, whitespace, and 'reels' aliases in content_type",809,"Standardized to 8 canonical categories: Match Highlights, Reel/Short, Behind the Scenes, Interview, Live Stream, Meme, Poll, Trailer",5150,5150,2026-11-27 12:07:35
+Missing Values,Null or missing post titles,49,Imputed missing titles with placeholder '[Exclusive Untitled Post]',5150,5150,2026-11-27 12:07:35
+Missing Values,Null values in followers_at_post count,29,"Imputed with channel median follower benchmark (1,010,876)",5150,5150,2026-11-27 12:07:36
+Missing Values,Null values in post views metric,41,Treated as unpublished/failed upload: set views to 0 with NULL engagement rate,5150,5150,2026-11-27 12:07:36
+Missing Values,"Null values across likes, comments, shares, or saves",44,Imputed missing interaction metrics with 0,5150,5150,2026-11-27 12:07:36
+Negative Counts,Corrupted negative metric values in views and interaction counts,51,Normalized sign errors by converting negative integers to absolute values,5150,5150,2026-11-27 12:07:36
+Inconsistent Counts,Impossible metric condition where interactions exceeded total views,43,Re-scaled interaction counts proportionally to realistic ceiling (<= 35% of post views),5150,5150,2026-11-27 12:07:36
+Mixed Date Formats,"Mixed date timestamp formats (US slashes, EU dashes, ISO-T, 12-hr AM/PM)",620,Standardized all timestamps to ISO 8601 (YYYY-MM-DD HH:MM:SS) and extracted calendar features,5150,5150,2026-11-27 12:07:36
+Deleted Posts,"Posts flagged as deleted due to takedowns, embargoes, or moderation",156,Quarantined into separate archival table 'deleted_posts.csv' and excluded from active KPI analysis,5150,4994,2026-11-27 12:07:36
+Zero Views Handling,Posts with zero views (unpublished / zero reach),120,Assigned NULL (NaN) engagement rate to guard against division-by-zero; excluded from KPI averages,5150,5150,2026-11-27 12:07:36
+Viral Outliers,"Viral outlier view spikes exceeding Tukey's IQR fence (Q3 + 1.5*IQR = 82,853 views)",388,Flagged in column 'is_viral_outlier' and exported to 'outliers_flagged.csv' for dual-baseline tracking,4994,4994,2026-11-27 12:07:36
