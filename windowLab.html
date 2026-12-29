@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Window Lab</title>
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    max-width: 700px;
+    margin: auto;
+    padding: 24px 16px;
+    background: #f0edf8;
+    color: #271d45;
+  }
+  #progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 6px;
+    width: 0;
+    background: #6a3fd1;
+  }
+  section {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  dd { margin: 0; font-weight: 700; }
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+  }
+  button { font: inherit; padding: 8px 14px; }
+  #log { max-height: 220px; overflow-y: auto; }
+  .spacer { height: 600px; }
+</style>
+</head>
+<body>
+  <div id="progress"></div>
+  <h1>Window Lab</h1>
+  <p>Resize, scroll, switch tabs or go offline and watch the page react.</p>
+
+  <section>
+    <h2>Live status</h2>
+    <dl>
+      <dt>Window size</dt><dd id="size"></dd>
+      <dt>Layout</dt><dd id="layout"></dd>
+      <dt>Scrolled</dt><dd id="scrolled"></dd>
+      <dt>Network</dt><dd id="network"></dd>
+      <dt>Tab</dt><dd id="visibility"></dd>
+      <dt>Focus</dt><dd id="focus"></dd>
+      <dt>Time on this tab</dt><dd id="timer">0 s</dd>
+      <dt>Times you left</dt><dd id="left">0</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Unsaved note</h2>
+    <p>Type something, then try to close or reload the tab.</p>
+    <textarea id="note" rows="3" aria-label="Note"></textarea>
+    <button id="save">Save note</button>
+  </section>
+
+  <section>
+    <h2>Event log</h2>
+    <button id="clear">Clear log</button>
+    <ul id="log"></ul>
+  </section>
+
+  <div class="spacer"></div>
+  <button id="top">Back to top</button>
+
+<script>
+"use strict";
+
+const $ = (id) => document.getElementById(id);
+let seconds = 0;
+let timesLeft = 0;
+let unsaved = false;
+
+// ---------- Helpers ----------
+function log(message) {
+  const item = document.createElement("li");
+  item.textContent = `${new Date().toLocaleTimeString()}: ${message}`;
+  $("log").prepend(item);
+  while ($("log").children.length > 40) $("log").lastChild.remove();
+}
+
+// Runs the function only after events stop arriving
+function debounce(callback, delay) {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => callback(...args), delay);
+  };
+}
+
+// Runs the function at most once per animation frame
+function throttle(callback) {
+  let waiting = false;
+  return () => {
+    if (waiting) return;
+    waiting = true;
+    requestAnimationFrame(() => {
+      callback();
+      waiting = false;
+    });
+  };
+}
+
+// ---------- Updaters ----------
+function updateSize() {
+  const width = window.innerWidth;
+  $("size").textContent = `${width} x ${window.innerHeight}`;
+  $("layout").textContent = width < 600 ? "Mobile" : width < 1024 ? "Tablet" : "Desktop";
+  updateScroll();
+}
+
+function updateScroll() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const percent = max > 0 ? Math.min(100, Math.round(window.scrollY / max * 100)) : 0;
+  $("scrolled").textContent = `${percent}%`;
+  $("progress").style.width = `${percent}%`;
+}
+
+function updateNetwork() {
+  $("network").textContent = navigator.onLine ? "Online" : "Offline";
+}
+
+function updateVisibility() {
+  $("visibility").textContent = document.hidden ? "Hidden" : "Visible";
+}
+
+function updateFocus() {
+  $("focus").textContent = document.hasFocus() ? "Focused" : "Not focused";
+}
+
+// ---------- Window events ----------
+window.addEventListener("resize", updateSize);
+window.addEventListener("resize", debounce(() => log("Finished resizing"), 400));
+window.addEventListener("scroll", throttle(updateScroll), { passive: true });
+window.addEventListener("scroll", debounce(() => log("Finished scrolling"), 400), { passive: true });
+
+window.addEventListener("online", () => {
+  updateNetwork();
+  log("Back online");
+});
+
+window.addEventListener("offline", () => {
+  updateNetwork();
+  log("Connection lost");
+});
+
+window.addEventListener("focus", () => {
+  updateFocus();
+  log("Window focused");
+});
+
+window.addEventListener("blur", () => {
+  updateFocus();
+  log("Window lost focus");
+});
+
+document.addEventListener("visibilitychange", () => {
+  updateVisibility();
+  if (document.hidden) $("left").textContent = ++timesLeft;
+  log(document.hidden ? "Tab hidden" : "Tab visible again");
+});
+
+window.addEventListener("beforeunload", (event) => {
+  if (!unsaved) return;
+  event.preventDefault();
+  event.returnValue = "";
+});
+
+window.addEventListener("error", (event) => log(`Error: ${event.message}`));
+window.addEventListener("load", () => log("Page fully loaded"));
+
+// ---------- Page controls ----------
+$("note").addEventListener("input", () => {
+  unsaved = true;
+});
+
+$("save").addEventListener("click", () => {
+  unsaved = false;
+  log("Note marked as saved");
+});
+
+$("clear").addEventListener("click", () => {
+  $("log").innerHTML = "";
+});
+
+$("top").addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+setInterval(() => {
+  if (!document.hidden) $("timer").textContent = `${++seconds} s`;
+}, 1000);
+
+updateSize();
+updateNetwork();
+updateVisibility();
+updateFocus();
+</script>
+</body>
+</html>
