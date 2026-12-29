@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyHub</title>
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    background: #eef3fb;
+    color: #152238;
+  }
+  header {
+    background: #1d3f8f;
+    color: white;
+    padding: 16px;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  nav a { color: white; }
+  main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    padding: 16px;
+  }
+  section {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  input, select, button {
+    font: inherit;
+    padding: 8px;
+  }
+  input { flex: 1; min-width: 80px; }
+  ul { list-style: none; padding: 0; }
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid #dbe3f3;
+  }
+  li.done span { text-decoration: line-through; opacity: 0.6; }
+  .low { color: #c0263a; font-weight: 700; }
+  .bar {
+    height: 16px;
+    background: #2f66d0;
+    border-radius: 4px;
+    margin: 4px 0 10px;
+  }
+  #clock { font-size: 3rem; text-align: center; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>StudyHub</h1>
+    <nav>
+      <a href="calculator.html">Calculator</a>
+      <a href="KeyboardLab.html">Keyboard Lab</a>
+      <a href="MouseLab.html">Mouse Lab</a>
+      <a href="WindowLab.html">Window Lab</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Tasks</h2>
+      <form id="taskForm">
+        <input id="taskTitle" placeholder="New task" required>
+        <select id="taskPriority" aria-label="Priority">
+          <option value="1">High</option>
+          <option value="2" selected>Medium</option>
+          <option value="3">Low</option>
+        </select>
+        <button>Add task</button>
+      </form>
+      <select id="taskFilter" aria-label="Filter">
+        <option value="all">All</option>
+        <option value="open">Open</option>
+        <option value="done">Done</option>
+      </select>
+      <ul id="taskList"></ul>
+      <p id="taskSummary"></p>
+    </section>
+
+    <section>
+      <h2>Attendance</h2>
+      <form id="attendanceForm">
+        <input id="subject" placeholder="Subject" required>
+        <input id="attended" type="number" min="0" placeholder="Attended" required>
+        <input id="held" type="number" min="1" placeholder="Held" required>
+        <button>Save subject</button>
+      </form>
+      <ul id="attendanceList"></ul>
+    </section>
+
+    <section>
+      <h2>Marks</h2>
+      <form id="marksForm">
+        <input id="exam" placeholder="Test name" required>
+        <input id="score" type="number" min="0" max="100" placeholder="Out of 100" required>
+        <button>Add marks</button>
+      </form>
+      <div id="chart"></div>
+      <p id="average"></p>
+    </section>
+
+    <section>
+      <h2>Focus timer</h2>
+      <div id="clock">25:00</div>
+      <button id="start">Start</button>
+      <button id="reset">Reset</button>
+      <p id="sessions">Sessions completed: 0</p>
+    </section>
+  </main>
+
+<script>
+"use strict";
+
+const $ = (id) => document.getElementById(id);
+
+// ---------- Storage ----------
+const KEY = "studyhub";
+const empty = { tasks: [], subjects: [], marks: [], sessions: 0 };
+
+function load() {
+  try {
+    return { ...empty, ...JSON.parse(localStorage.getItem(KEY)) };
+  } catch {
+    return structuredClone(empty);
+  }
+}
+
+const data = load();
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(data));
+  } catch {
+    console.warn("Could not save data");
+  }
+}
+
+// ---------- Helpers ----------
+function element(tag, text = "", className = "") {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  node.className = className;
+  return node;
+}
+
+function deleteButton(list, item, render) {
+  const button = element("button", "Delete");
+  button.onclick = () => {
+    list.splice(list.indexOf(item), 1);
+    save();
+    render();
+  };
+  return button;
+}
+
+// ---------- Tasks ----------
+function renderTasks() {
+  const filter = $("taskFilter").value;
+  const labels = { 1: "High", 2: "Medium", 3: "Low" };
+  $("taskList").innerHTML = "";
+
+  data.tasks
+    .filter((task) => filter === "all" || (filter === "done") === task.done)
+    .sort((a, b) => a.priority - b.priority)
+    .forEach((task) => {
+      const row = element("li", "", task.done ? "done" : "");
+      const box = element("input");
+      box.type = "checkbox";
+      box.checked = task.done;
+      box.style.flex = "none";
+      box.style.minWidth = "0";
+      box.onchange = () => {
+        task.done = box.checked;
+        save();
+        renderTasks();
+      };
+      row.append(
+        box,
+        element("span", `${task.title} (${labels[task.priority]})`),
+        deleteButton(data.tasks, task, renderTasks)
+      );
+      $("taskList").appendChild(row);
+    });
+
+  const open = data.tasks.filter((task) => !task.done).length;
+  $("taskSummary").textContent = `${open} of ${data.tasks.length} tasks open`;
+}
+
+$("taskForm").onsubmit = (event) => {
+  event.preventDefault();
+  const title = $("taskTitle").value.trim();
+  if (!title) return;
+  data.tasks.push({ title, priority: Number($("taskPriority").value), done: false });
+  event.target.reset();
+  save();
+  renderTasks();
+};
+
+$("taskFilter").onchange = renderTasks;
+
+// ---------- Attendance ----------
+const TARGET = 0.75;
+
+function advice(attended, held) {
+  if (attended / held < TARGET) {
+    const needed = Math.ceil((TARGET * held - attended) / (1 - TARGET));
+    return `attend next ${needed}`;
+  }
+  const spare = Math.floor(attended / TARGET - held);
+  return `can miss ${spare}`;
+}
+
+function renderAttendance() {
+  $("attendanceList").innerHTML = "";
+  data.subjects.forEach((item) => {
+    const percent = Math.round(item.attended / item.held * 100);
+    const low = item.attended / item.held < TARGET;
+    const row = element("li");
+    row.append(
+      element("span", `${item.name}: ${percent}%`, low ? "low" : ""),
+      element("small", advice(item.attended, item.held)),
+      deleteButton(data.subjects, item, renderAttendance)
+    );
+    $("attendanceList").appendChild(row);
+  });
+}
+
+$("attendanceForm").onsubmit = (event) => {
+  event.preventDefault();
+  const name = $("subject").value.trim();
+  const attended = Number($("attended").value);
+  const held = Number($("held").value);
+  if (!name || attended > held) {
+    $("held").setCustomValidity("Held must be at least the number attended");
+    $("held").reportValidity();
+    return;
+  }
+  const existing = data.subjects.find((item) => item.name === name);
+  if (existing) Object.assign(existing, { attended, held });
+  else data.subjects.push({ name, attended, held });
+  event.target.reset();
+  save();
+  renderAttendance();
+};
+
+$("held").oninput = () => $("held").setCustomValidity("");
+
+// ---------- Marks ----------
+function renderMarks() {
+  $("chart").innerHTML = "";
+  data.marks.forEach((mark) => {
+    const bar = element("div", "", "bar");
+    bar.style.width = `${mark.score}%`;
+    const row = element("li");
+    row.append(
+      element("span", `${mark.exam}: ${mark.score}`),
+      deleteButton(data.marks, mark, renderMarks)
+    );
+    $("chart").append(row, bar);
+  });
+  const total = data.marks.reduce((sum, mark) => sum + mark.score, 0);
+  $("average").textContent = data.marks.length
+    ? `Average: ${(total / data.marks.length).toFixed(1)}`
+    : "Add your first test to see a chart.";
+}
+
+$("marksForm").onsubmit = (event) => {
+  event.preventDefault();
+  data.marks.push({ exam: $("exam").value.trim(), score: Number($("score").value) });
+  event.target.reset();
+  save();
+  renderMarks();
+};
+
+// ---------- Focus timer ----------
+const LENGTH = 25 * 60;
+let remaining = LENGTH;
+let endTime = 0;
+let interval = null;
+
+function renderClock() {
+  const minutes = String(Math.floor(remaining / 60)).padStart(2, "0");
+  const seconds = String(remaining % 60).padStart(2, "0");
+  $("clock").textContent = `${minutes}:${seconds}`;
+  $("sessions").textContent = `Sessions completed: ${data.sessions}`;
+  $("start").textContent = interval ? "Pause" : "Start";
+}
+
+function stop() {
+  clearInterval(interval);
+  interval = null;
+}
+
+// Uses the end time, so a background tab stays accurate
+function tick() {
+  remaining = Math.max(0, Math.round((endTime - Date.now()) / 1000));
+  if (remaining === 0) {
+    stop();
+    data.sessions++;
+    remaining = LENGTH;
+    save();
+  }
+  renderClock();
+}
+
+$("start").onclick = () => {
+  if (interval) {
+    stop();
+  } else {
+    endTime = Date.now() + remaining * 1000;
+    interval = setInterval(tick, 250);
+  }
+  renderClock();
+};
+
+$("reset").onclick = () => {
+  stop();
+  remaining = LENGTH;
+  renderClock();
+};
+
+renderTasks();
+renderAttendance();
+renderMarks();
+renderClock();
+</script>
+</body>
+</html>
