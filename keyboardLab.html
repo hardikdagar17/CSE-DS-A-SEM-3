@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard Lab</title>
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    max-width: 700px;
+    margin: auto;
+    padding: 16px;
+    background: #14213d;
+    color: #f4f6ff;
+  }
+  section {
+    background: #223258;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .keyboard div {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .key {
+    flex: 1;
+    max-width: 56px;
+    padding: 12px 0;
+    text-align: center;
+    background: #35497a;
+    border-radius: 6px;
+  }
+  .key.space { max-width: 300px; }
+  .key.used { border-bottom: 3px solid #5ee6a8; }
+  .key.down { background: #ffd166; color: #14213d; }
+  .right { color: #5ee6a8; }
+  .wrong { color: #ff7b8a; text-decoration: underline; }
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+    padding: 8px;
+  }
+  button { font: inherit; padding: 8px 16px; }
+</style>
+</head>
+<body>
+  <h1>Keyboard Lab</h1>
+
+  <section>
+    <h2>Key inspector</h2>
+    <p id="info">Press any key.</p>
+    <div class="keyboard" id="keyboard"></div>
+    <p id="count"></p>
+  </section>
+
+  <section>
+    <h2>Typing speed test</h2>
+    <p id="sentence"></p>
+    <textarea id="input" rows="3" placeholder="Start typing here"></textarea>
+    <p id="score"></p>
+    <button id="restart">New sentence</button>
+  </section>
+
+<script>
+"use strict";
+
+const $ = (id) => document.getElementById(id);
+
+// ---------- On-screen keyboard ----------
+const rows = ["1234567890", "qwertyuiop", "asdfghjkl", "zxcvbnm", " "];
+const keyElements = new Map();
+
+rows.forEach((row) => {
+  const line = document.createElement("div");
+  [...row].forEach((char) => {
+    const key = document.createElement("span");
+    key.className = char === " " ? "key space" : "key";
+    key.textContent = char === " " ? "space" : char;
+    keyElements.set(char, key);
+    line.appendChild(key);
+  });
+  $("keyboard").appendChild(line);
+});
+
+// ---------- Inspector ----------
+const pressed = new Set();
+let total = 0;
+
+document.addEventListener("keydown", (event) => {
+  const key = event.key.toLowerCase();
+  if (!event.repeat) total++;
+  pressed.add(event.code);
+  keyElements.get(key)?.classList.add("down", "used");
+
+  const modifiers = ["ctrlKey", "shiftKey", "altKey", "metaKey"]
+    .filter((name) => event[name])
+    .map((name) => name.replace("Key", ""));
+
+  $("info").textContent =
+    `key: ${event.key} | code: ${event.code} | ` +
+    `modifiers: ${modifiers.join(" + ") || "none"}`;
+  $("count").textContent = `Total presses: ${total} | Held now: ${pressed.size}`;
+});
+
+document.addEventListener("keyup", (event) => {
+  pressed.delete(event.code);
+  keyElements.get(event.key.toLowerCase())?.classList.remove("down");
+  $("count").textContent = `Total presses: ${total} | Held now: ${pressed.size}`;
+});
+
+// Release all keys if the window loses focus
+window.addEventListener("blur", () => {
+  pressed.clear();
+  keyElements.forEach((key) => key.classList.remove("down"));
+});
+
+// ---------- Typing test ----------
+const sentences = [
+  "The quick brown fox jumps over the lazy dog.",
+  "Good code is read far more often than it is written.",
+  "Practice every day and your typing speed will improve.",
+  "Events let a web page respond to what the user does."
+];
+
+let target = "";
+let startTime = null;
+let best = 0;
+
+function newSentence() {
+  const others = sentences.filter((sentence) => sentence !== target);
+  target = others[Math.floor(Math.random() * others.length)];
+  startTime = null;
+  $("input").value = "";
+  $("input").disabled = false;
+  $("score").textContent = `Best: ${best} WPM`;
+  highlight("");
+}
+
+function highlight(typed) {
+  $("sentence").innerHTML = "";
+  [...target].forEach((char, index) => {
+    const span = document.createElement("span");
+    span.textContent = char;
+    if (index < typed.length) {
+      span.className = typed[index] === char ? "right" : "wrong";
+    }
+    $("sentence").appendChild(span);
+  });
+}
+
+$("input").addEventListener("input", () => {
+  const typed = $("input").value;
+  startTime ??= performance.now();
+  highlight(typed);
+
+  const correct = [...typed].filter((char, i) => char === target[i]).length;
+  const minutes = Math.max((performance.now() - startTime) / 60000, 1 / 60);
+  const wpm = Math.round(correct / 5 / minutes);
+  const accuracy = typed.length ? Math.round(correct / typed.length * 100) : 100;
+  $("score").textContent = `${wpm} WPM | ${accuracy}% accuracy`;
+
+  if (typed === target) {
+    best = Math.max(best, wpm);
+    $("input").disabled = true;
+    $("score").textContent += ` | Done! Best: ${best} WPM`;
+  }
+});
+
+$("input").addEventListener("paste", (event) => event.preventDefault());
+$("restart").addEventListener("click", newSentence);
+newSentence();
+</script>
+</body>
+</html>
