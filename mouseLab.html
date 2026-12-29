@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mouse Lab</title>
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    max-width: 700px;
+    margin: auto;
+    padding: 16px;
+    background: #e8f1ee;
+    color: #12332b;
+  }
+  canvas {
+    width: 100%;
+    background: white;
+    border-radius: 12px;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  button, input { font: inherit; }
+  #playground {
+    position: relative;
+    height: 240px;
+    background: #cfe3dc;
+    border-radius: 12px;
+    overflow: hidden;
+    user-select: none;
+  }
+  .box {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #1f7a63;
+    color: white;
+    cursor: grab;
+    touch-action: none;
+  }
+  .box.dragging { cursor: grabbing; opacity: 0.8; }
+  #log { max-height: 140px; overflow-y: auto; }
+</style>
+</head>
+<body>
+  <h1>Mouse Lab</h1>
+
+  <h2>Drawing board</h2>
+  <div class="tools">
+    <label>Colour <input type="color" id="color" value="#1f7a63"></label>
+    <label>Size <input type="range" id="size" min="1" max="40" value="6"></label>
+    <button id="undo">Undo</button>
+    <button id="clear">Clear</button>
+  </div>
+  <p>Draw by dragging. Scroll over the board to change brush size.</p>
+  <canvas id="board" width="700" height="360"></canvas>
+  <p id="position">x: 0, y: 0</p>
+
+  <h2>Drag the boxes</h2>
+  <p>Double-click empty space to add a box. Right-click a box to delete it.</p>
+  <div id="playground"></div>
+
+  <h2>Event log</h2>
+  <ul id="log"></ul>
+
+<script>
+"use strict";
+
+const $ = (id) => document.getElementById(id);
+
+function log(message) {
+  const item = document.createElement("li");
+  item.textContent = message;
+  $("log").prepend(item);
+  while ($("log").children.length > 30) $("log").lastChild.remove();
+}
+
+// ---------- Drawing board ----------
+const board = $("board");
+const context = board.getContext("2d");
+let strokes = [];
+let current = null;
+
+// Convert screen coordinates to canvas coordinates
+function point(event) {
+  const box = board.getBoundingClientRect();
+  return {
+    x: Math.round((event.clientX - box.left) * board.width / box.width),
+    y: Math.round((event.clientY - box.top) * board.height / box.height)
+  };
+}
+
+function draw() {
+  context.clearRect(0, 0, board.width, board.height);
+  context.lineCap = "round";
+  context.lineJoin = "round";
+  for (const stroke of strokes) {
+    context.strokeStyle = stroke.color;
+    context.lineWidth = stroke.size;
+    context.beginPath();
+    context.moveTo(stroke.points[0].x, stroke.points[0].y);
+    stroke.points.forEach((p) => context.lineTo(p.x, p.y));
+    context.stroke();
+  }
+}
+
+board.addEventListener("pointerdown", (event) => {
+  if (event.button !== 0) return;
+  board.setPointerCapture(event.pointerId);
+  current = {
+    color: $("color").value,
+    size: Number($("size").value),
+    points: [point(event)]
+  };
+  strokes.push(current);
+  draw();
+});
+
+board.addEventListener("pointermove", (event) => {
+  const p = point(event);
+  $("position").textContent = `x: ${p.x}, y: ${p.y}`;
+  if (!current) return;
+  current.points.push(p);
+  draw();
+});
+
+function stopDrawing() {
+  if (!current) return;
+  log(`Stroke with ${current.points.length} points`);
+  current = null;
+}
+
+board.addEventListener("pointerup", stopDrawing);
+board.addEventListener("pointercancel", stopDrawing);
+
+board.addEventListener("wheel", (event) => {
+  event.preventDefault();
+  const change = event.deltaY < 0 ? 1 : -1;
+  $("size").value = Number($("size").value) + change;
+}, { passive: false });
+
+$("undo").addEventListener("click", () => {
+  strokes.pop();
+  draw();
+});
+
+$("clear").addEventListener("click", () => {
+  strokes = [];
+  draw();
+  log("Board cleared");
+});
+
+// ---------- Draggable boxes ----------
+const playground = $("playground");
+let count = 0;
+let drag = null;
+
+const clamp = (value, max) => Math.max(0, Math.min(value, max));
+
+function addBox(x, y) {
+  const box = document.createElement("div");
+  box.className = "box";
+  box.textContent = `Box ${++count}`;
+  playground.appendChild(box);
+  moveBox(box, x, y);
+}
+
+function moveBox(box, x, y) {
+  box.style.left = `${clamp(x, playground.clientWidth - box.offsetWidth)}px`;
+  box.style.top = `${clamp(y, playground.clientHeight - box.offsetHeight)}px`;
+}
+
+playground.addEventListener("pointerdown", (event) => {
+  const box = event.target.closest(".box");
+  if (!box || event.button !== 0) return;
+  box.setPointerCapture(event.pointerId);
+  box.classList.add("dragging");
+  drag = {
+    box,
+    dx: event.clientX - box.offsetLeft,
+    dy: event.clientY - box.offsetTop
+  };
+});
+
+playground.addEventListener("pointermove", (event) => {
+  if (drag) moveBox(drag.box, event.clientX - drag.dx, event.clientY - drag.dy);
+});
+
+function drop() {
+  if (!drag) return;
+  drag.box.classList.remove("dragging");
+  log(`Moved ${drag.box.textContent}`);
+  drag = null;
+}
+
+playground.addEventListener("pointerup", drop);
+playground.addEventListener("pointercancel", drop);
+
+playground.addEventListener("dblclick", (event) => {
+  if (event.target !== playground) return;
+  const area = playground.getBoundingClientRect();
+  addBox(event.clientX - area.left - 40, event.clientY - area.top - 40);
+  log("Box added");
+});
+
+playground.addEventListener("contextmenu", (event) => {
+  const box = event.target.closest(".box");
+  if (!box) return;
+  event.preventDefault();
+  log(`Deleted ${box.textContent}`);
+  box.remove();
+});
+
+addBox(20, 20);
+addBox(140, 90);
+addBox(260, 40);
+</script>
+</body>
+</html>
