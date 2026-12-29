@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mega Calculator</title>
+<style>
+  :root {
+    --bg: #dfe6f5;
+    --panel: #ffffff;
+    --ink: #18213d;
+    --key: #eef1fa;
+    --op: #ffcf4a;
+    --eq: #3d5afe;
+  }
+  body.dark {
+    --bg: #151a2e;
+    --panel: #222944;
+    --ink: #eef1ff;
+    --key: #303858;
+    --op: #9a7410;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px;
+  }
+  .panel {
+    background: var(--panel);
+    border-radius: 16px;
+    padding: 16px;
+    width: min(100%, 360px);
+  }
+  .screen {
+    text-align: right;
+    padding: 12px;
+    min-height: 100px;
+    overflow-wrap: anywhere;
+  }
+  #expression {
+    font-size: 1.1rem;
+    opacity: 0.7;
+    min-height: 1.4em;
+  }
+  #result {
+    font-size: 2.4rem;
+    font-weight: 700;
+  }
+  .keys {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  button, select, input {
+    font: inherit;
+    color: var(--ink);
+    background: var(--key);
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 4px;
+  }
+  button { cursor: pointer; }
+  button:active { transform: scale(0.95); }
+  button:focus-visible { outline: 3px solid var(--eq); }
+  button.op { background: var(--op); }
+  button.eq { background: var(--eq); color: white; }
+  .row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .row > * { flex: 1; min-width: 0; }
+  h2 { font-size: 1.1rem; margin: 8px 0; }
+  #history {
+    list-style: none;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  #history li {
+    padding: 6px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--key);
+  }
+</style>
+</head>
+<body>
+  <main class="panel">
+    <div class="row">
+      <button id="angleBtn">DEG</button>
+      <button id="themeBtn">Theme</button>
+    </div>
+    <div class="screen">
+      <div id="expression"></div>
+      <div id="result">0</div>
+    </div>
+    <div class="row" id="memoryKeys"></div>
+    <div class="keys" id="keys"></div>
+  </main>
+
+  <aside class="panel">
+    <h2>Unit converter</h2>
+    <div class="row">
+      <select id="category" aria-label="Category"></select>
+    </div>
+    <div class="row">
+      <input id="amount" type="number" value="1" aria-label="Amount">
+      <select id="from" aria-label="From unit"></select>
+      <select id="to" aria-label="To unit"></select>
+    </div>
+    <p id="converted"></p>
+    <h2>History</h2>
+    <ul id="history"></ul>
+    <button id="clearHistory">Clear history</button>
+  </aside>
+
+<script>
+"use strict";
+
+// ---------- State ----------
+const state = {
+  expression: "",
+  answer: 0,
+  memory: 0,
+  degrees: true,
+  history: []
+};
+
+const $ = (id) => document.getElementById(id);
+
+// ---------- Math helpers ----------
+function factorial(n) {
+  if (n < 0 || !Number.isInteger(n) || n > 170) {
+    throw new Error("Invalid factorial");
+  }
+  let total = 1;
+  for (let i = 2; i <= n; i++) {
+    total *= i;
+  }
+  return total;
+}
+
+const toRadians = (x) => state.degrees ? x * Math.PI / 180 : x;
+const fromRadians = (x) => state.degrees ? x * 180 / Math.PI : x;
+
+const functions = {
+  sin: (x) => Math.sin(toRadians(x)),
+  cos: (x) => Math.cos(toRadians(x)),
+  tan: (x) => Math.tan(toRadians(x)),
+  asin: (x) => fromRadians(Math.asin(x)),
+  acos: (x) => fromRadians(Math.acos(x)),
+  atan: (x) => fromRadians(Math.atan(x)),
+  sqrt: Math.sqrt,
+  cbrt: Math.cbrt,
+  ln: Math.log,
+  log: Math.log10,
+  abs: Math.abs,
+  exp: Math.exp
+};
+
+// ---------- Tokenizer ----------
+function tokenize(text) {
+  const pattern = /\s*(\d*\.?\d+(?:e[+-]?\d+)?|\d+\.|[a-z]+|π|[-+*/^()!%])/gy;
+  const tokens = [];
+  let match;
+  let end = 0;
+  while ((match = pattern.exec(text)) !== null) {
+    tokens.push(match[1]);
+    end = pattern.lastIndex;
+  }
+  if (end !== text.length) {
+    throw new Error("Unknown symbol");
+  }
+  return tokens;
+}
+
+// ---------- Recursive descent parser ----------
+function evaluate(text) {
+  const tokens = tokenize(text);
+  let position = 0;
+
+  const peek = () => tokens[position];
+  const next = () => tokens[position++];
+
+  function parseSum() {
+    let value = parseProduct();
+    while (peek() === "+" || peek() === "-") {
+      const operator = next();
+      const right = parseProduct();
+      value = operator === "+" ? value + right : value - right;
+    }
+    return value;
+  }
+
+  function parseProduct() {
+    let value = parseUnary();
+    while (["*", "/", "mod"].includes(peek())) {
+      const operator = next();
+      const right = parseUnary();
+      if (operator === "*") value *= right;
+      else if (operator === "/") value /= right;
+      else value %= right;
+    }
+    return value;
+  }
+
+  function parseUnary() {
+    if (peek() === "-") {
+      next();
+      return -parseUnary();
+    }
+    if (peek() === "+") {
+      next();
+      return parseUnary();
+    }
+    return parsePower();
+  }
+
+  function parsePower() {
+    const base = parsePostfix();
+    if (peek() === "^") {
+      next();
+      return base ** parseUnary();
+    }
+    return base;
+  }
+
+  function parsePostfix() {
+    let value = parsePrimary();
+    while (peek() === "!" || peek() === "%") {
+      value = next() === "!" ? factorial(value) : value / 100;
+    }
+    return value;
+  }
+
+  function parsePrimary() {
+    const token = next();
+    if (token === undefined) throw new Error("Incomplete");
+    if (token === "π") return Math.PI;
+    if (token === "e") return Math.E;
+    if (token === "ans") return state.answer;
+    if (token === "(") {
+      const value = parseSum();
+      if (next() !== ")") throw new Error("Missing )");
+      return value;
+    }
+    if (Object.hasOwn(functions, token)) {
+      if (peek() !== "(") throw new Error("Expected (");
+      return functions[token](parsePrimary());
+    }
+    const number = Number(token);
+    if (Number.isNaN(number)) throw new Error("Syntax error");
+    return number;
+  }
+
+  const value = parseSum();
+  if (position < tokens.length) throw new Error("Syntax error");
+  if (!Number.isFinite(value)) throw new Error("Math error");
+  return Number(value.toPrecision(12));
+}
+
+// ---------- Display ----------
+function render() {
+  $("expression").textContent = state.expression;
+  try {
+    $("result").textContent = state.expression ? evaluate(state.expression) : 0;
+  } catch (error) {
+    $("result").textContent = "…";
+  }
+}
+
+function renderHistory() {
+  $("history").innerHTML = "";
+  state.history.forEach((item) => {
+    const li = document.createElement("li");
+    li.textContent = `${item.expression} = ${item.value}`;
+    li.onclick = () => append(String(item.value));
+    $("history").appendChild(li);
+  });
+}
+
+// ---------- Actions ----------
+function append(text) {
+  state.expression += text;
+  render();
+}
+
+function clearAll() {
+  state.expression = "";
+  render();
+}
+
+function backspace() {
+  state.expression = state.expression.slice(0, -1);
+  render();
+}
+
+function equals() {
+  if (!state.expression) return;
+  try {
+    const value = evaluate(state.expression);
+    state.history.unshift({ expression: state.expression, value });
+    state.history = state.history.slice(0, 20);
+    state.answer = value;
+    state.expression = String(value);
+    render();
+    renderHistory();
+  } catch (error) {
+    $("result").textContent = error.message;
+  }
+}
+
+function memory(action) {
+  if (action === "MC") state.memory = 0;
+  if (action === "MR") append(String(state.memory));
+  if (action === "M+" || action === "M-") {
+    try {
+      const value = evaluate(state.expression || "0");
+      state.memory += action === "M+" ? value : -value;
+    } catch (error) {
+      $("result").textContent = error.message;
+    }
+  }
+}
+
+// ---------- Keypad ----------
+function makeButton(label, handler, parent, style = "") {
+  const button = document.createElement("button");
+  button.textContent = label;
+  button.className = style;
+  button.onclick = handler;
+  $(parent).appendChild(button);
+}
+
+const layout = [
+  "sin", "cos", "tan", "ln", "log",
+  "asin", "acos", "atan", "sqrt", "cbrt",
+  "abs", "exp", "π", "e", "ans",
+  "(", ")", "^", "!", "mod",
+  "7", "8", "9", "⌫", "C",
+  "4", "5", "6", "*", "/",
+  "1", "2", "3", "+", "-",
+  "0", ".", "%", "="
+];
+
+layout.forEach((label) => {
+  let handler = () => append(label);
+  let style = "";
+  if (Object.hasOwn(functions, label)) handler = () => append(label + "(");
+  if (["+", "-", "*", "/", "⌫", "C"].includes(label)) style = "op";
+  if (label === "C") handler = clearAll;
+  if (label === "⌫") handler = backspace;
+  if (label === "=") {
+    handler = equals;
+    style = "eq";
+  }
+  makeButton(label, handler, "keys", style);
+});
+
+["MC", "MR", "M+", "M-"].forEach((m) => {
+  makeButton(m, () => memory(m), "memoryKeys");
+});
+
+// ---------- Unit converter ----------
+// Each number is the size of that unit in the base unit.
+const units = {
+  Length: { m: 1, km: 1000, cm: 0.01, mile: 1609.344, ft: 0.3048, inch: 0.0254 },
+  Weight: { kg: 1, g: 0.001, lb: 0.45359237, ounce: 0.028349523125 },
+  Data: { MB: 1, KB: 1 / 1024, GB: 1024, TB: 1048576 },
+  Time: { second: 1, minute: 60, hour: 3600, day: 86400 }
+};
+
+function fillSelect(id, options) {
+  $(id).innerHTML = "";
+  options.forEach((option) => $(id).add(new Option(option, option)));
+}
+
+function loadUnits() {
+  const names = Object.keys(units[$("category").value]);
+  fillSelect("from", names);
+  fillSelect("to", names);
+  $("to").selectedIndex = 1;
+  convert();
+}
+
+function convert() {
+  const table = units[$("category").value];
+  const amount = Number($("amount").value);
+  const result = amount * table[$("from").value] / table[$("to").value];
+  $("converted").textContent =
+    `${amount} ${$("from").value} = ${Number(result.toPrecision(8))} ${$("to").value}`;
+}
+
+fillSelect("category", Object.keys(units));
+$("category").onchange = loadUnits;
+$("amount").oninput = convert;
+$("from").onchange = convert;
+$("to").onchange = convert;
+loadUnits();
+
+// ---------- Settings ----------
+$("themeBtn").onclick = () => document.body.classList.toggle("dark");
+
+$("angleBtn").onclick = () => {
+  state.degrees = !state.degrees;
+  $("angleBtn").textContent = state.degrees ? "DEG" : "RAD";
+  render();
+};
+
+$("clearHistory").onclick = () => {
+  state.history = [];
+  renderHistory();
+};
+
+// ---------- Keyboard support ----------
+document.addEventListener("keydown", (event) => {
+  if (["INPUT", "SELECT"].includes(event.target.tagName)) return;
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (/^[0-9a-z.+\-*/^()!%]$/.test(event.key)) {
+    append(event.key);
+  } else if (event.key === "Enter" || event.key === "=") {
+    event.preventDefault();
+    equals();
+  } else if (event.key === "Backspace") {
+    backspace();
+  } else if (event.key === "Escape") {
+    clearAll();
+  }
+});
+</script>
+</body>
+</html>
