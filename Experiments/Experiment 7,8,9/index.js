@@ -26,7 +26,7 @@ async function performOperations() {
         // Insert 5 records only if collection is empty
         if (count === 0) {
             await Student.insertMany([
-                { name: "Hitesh", age: 19, course: "CSE" },
+                { name: "Hardik", age: 19, course: "CSE" },
                 { name: "Rahul", age: 22, course: "IT" },
                 { name: "Aman", age: 21, course: "CSE" },
                 { name: "Priya", age: 20, course: "ECE" },
@@ -42,7 +42,7 @@ async function performOperations() {
 
             // Update age using $set
             await Student.updateOne(
-                { name: "Hitesh" },
+                { name: "Hardik" },
                 { $set: { age: 21 } }
             );
             console.log("Student Age Updated Successfully!");
